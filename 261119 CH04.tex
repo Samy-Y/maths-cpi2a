@@ -1,0 +1,386 @@
+% !LW recipe = Force XeLaTeX Rerun
+\documentclass[11pt,a4paper]{report}
+\usepackage{coursmodern}
+
+% Configuration de la page de garde (coursmodern.sty)
+\CourseTitle{Espace vectoriels normés}
+\CourseSubtitle{Cours d'Algèbre Linéaire}
+\ChapterNumber{04}
+\CourseAuthor{Samy Youssoufine}
+\LastUpdate{\today}
+\PrimarySite{maths2.txt.ma}{https://maths2.txt.ma}
+\MirrorSite{samy-y.github.io/maths-cpi2a}{https://samy-y.github.io/maths-cpi2a}
+\wiptrue
+
+\begin{document}
+
+\MakeSwissCover
+
+\tableofcontents
+
+Dans tout ce chapitre, $\Kset$ désigne le corps $\R$ ou $\C$, et $E$ désigne un $\Kset$-espace vectoriel.
+
+% ======================================================================
+\newpage\chapter{Notions de base}
+% ======================================================================
+
+\section{Norme}
+
+\begin{definition}[Norme]
+    Soit $E$ un $\Kset$-espace vectoriel. Une norme sur $E$ est une application $N : E \to \R^+$ telle que :
+    \begin{enumerate}
+        \item $N(x) = 0 \iff x = 0$ (positivité et séparation).
+        \item $\forall \lambda \in \Kset, N(\lambda x) = |\lambda| N(x)$ (homogénéité).
+        \item $\forall x,y \in E, N(x+y) \le N(x) + N(y)$ (inégalité triangulaire).
+    \end{enumerate}
+    On peut écrire $||x||$ à la place de $N(x)$.
+\end{definition}
+
+\begin{remark}
+    En posant $\lambda = 0$ dans la deuxième propriété, on obtient $N(0) = 0$. Donc la première propriété est équivalente à $N(x) = 0 \implies x = 0$.
+\end{remark}
+
+\begin{example}
+    \begin{enumerate}
+        \item Dans un espace vectoriel $E$ de dimension finie $n \in \N^*$ de base $e=(e_1, \dots, e_n)$, on peut définir la norme infinie $||~||_\infty$ par :
+        $$\forall x = \sum_{k=1}^n x_k e_k, \quad ||x||_\infty = \max_{1 \le k \le n} |x_k|$$
+        On vérifie trivialement à partir de la définition que $||~||_\infty$ est une norme sur $E$.
+        \item Dans un espace vectoriel $E$ de dimension finie $n \in \N^*$ de base $e=(e_1, \dots, e_n)$, on peut définir la norme 1 $||~||_1$ par :
+        $$\forall x = \sum_{k=1}^n x_k e_k, \quad ||x||_1 = \sum_{k=1}^n |x_k|$$
+        On vérifie trivialement à partir de la définition que $||~||_1$ est une norme sur $E$.
+    \end{enumerate}
+\end{example}
+
+\begin{rappel}[Espaces préhilbertiens]
+    On rappelle que $E$ est un espace préhilbertien si $E$ est un $\Kset$-espace vectoriel et si $E$ est muni d'un produit scalaire $\langle \cdot, \cdot \rangle : E \times E \to \Kset$ qui vérifie les propriétés suivantes :
+    \begin{enumerate}
+        \item $\forall x,y \in E, \langle x,y \rangle = \overline{\langle y,x \rangle}$ (conjugaison).
+        \item $\forall x,y,z \in E, \forall \lambda \in \Kset, \langle x + y, z \rangle = \langle x,z \rangle + \langle y,z \rangle$ et $\langle \lambda x, y \rangle = \lambda \langle x,y \rangle$ (linéarité).
+        \item $\forall x \in E, \langle x,x\rangle > 0$ si $x\neq 0$ (positivité).
+    \end{enumerate}
+    Si $\Kset = \R$, on a $\langle x,y \rangle = \langle y,x \rangle$ et la linéarité est valable dans les deux variables.
+    $$\begin{cases}
+    \text{linéaire à droite}\\
+    \text{symétrique}
+    \end{cases}
+    \implies \text{linéaire à gauche}$$
+    Un produit scalaire réel est donc une application bilinéaire symétrique définie positive. 
+    Si $\Kset = \C$, la linéarité à droite et le fait que l'application est hermitienne implique qu'il y a semi-linéarité à gauche.
+    $$\begin{cases}
+    \text{linéaire à droite}\\
+    \text{hermitienne}
+    \end{cases}
+    \implies \text{semi-linéaire à gauche}$$
+    Un produit scalaire complexe est donc une application bilinéaire hermitienne définie positive.
+\end{rappel}
+
+\begin{rappel}
+    Un produit scalaire sur $E$ vérifie l'inégalité de Cauchy-Schwarz :
+    $$\forall x,y \in E, |\langle x,y \rangle|^2 \le \langle x,x \rangle \langle y,y \rangle$$
+\end{rappel}
+
+\begin{consequence}
+    On peut définir une norme sur un espace préhilbertien $(E, \langle \cdot, \cdot \rangle)$ par :
+    $$\forall x \in E, ||x|| = \sqrt{\langle x,x \rangle}$$
+    On l'appelle la norme associée au produit scalaire $\langle \cdot, \cdot \rangle$. Une norme provenant d'un produit scalaire est dite euclidienne.
+\end{consequence}
+
+\begin{proof}
+    La démonstration est plus ou moins triviale. Vérifions les trois propriétés d'une norme :
+    \begin{enumerate}
+        \item $||x||_2 = \sqrt{\langle x,x \rangle} = 0 \iff \langle x,x \rangle = 0 \iff x = 0$.
+        \item $||\lambda x||_2 = \sqrt{\langle \lambda x, \lambda x \rangle} = \sqrt{\overline{\lambda} \lambda \langle x,x \rangle} = |\lambda| \sqrt{\langle x,x \rangle} = |\lambda| ||x||_2$.
+        \item Pour vérifier l'inégalité triangulaire, on utilise l'inégalité de Cauchy-Schwarz :
+        \begin{align*}
+            ||x+y||_2^2 &= \langle x+y, x+y \rangle \\
+            &= \langle x,x \rangle + \langle x,y \rangle + \langle y,x \rangle + \langle y,y \rangle \\
+            &= ||x||_2^2 + \langle x,y \rangle + \overline{\langle x,y \rangle} + ||y||_2^2 \\
+            &= ||x||_2^2 + 2 \Re(\langle x,y \rangle) + ||y||_2^2 \\
+            &\le ||x||_2^2 + 2|\langle x,y \rangle| + ||y||_2^2 \\
+            &\le ||x||_2^2 + 2\sqrt{\langle x,x \rangle \langle y,y \rangle} + ||y||_2^2 \\
+            &\le ||x||_2^2 + 2||x||_2 ||y||_2 + ||y||_2^2 = (||x||_2 + ||y||_2)^2
+        \end{align*}
+    \end{enumerate}
+\end{proof}
+
+\begin{example}
+    \begin{enumerate}
+        \item Dans $E = \Kset^n$, on peut définir le produit scalaire canonique par :
+    $$\forall x = (x_1, \dots, x_n), y = (y_1, \dots, y_n) \in \Kset^n, \quad \langle x,y \rangle = \sum_{k=1}^n x_k \overline{y_k}$$
+    On vérifie facilement que $\langle \cdot, \cdot \rangle$ est un produit scalaire sur $\Kset^n$. La norme associée est la norme euclidienne :
+    $$\forall x = (x_1, \dots, x_n) \in \Kset^n, \quad ||x||_2 = \sqrt{\sum_{k=1}^n |x_k|^2}$$
+    \item Dans $E = \mathcal C([a,b], \Kset)$, on peut définir le produit scalaire canonique par :
+    $$\forall f,g \in \mathcal C([a,b], \Kset), \quad \langle f,g \rangle = \int_a^b f(t) \overline{g(t)} dt$$
+    On vérifie facilement que $\langle \cdot, \cdot \rangle$ est un produit scalaire sur $\mathcal C([a,b], \Kset)$. La norme associée est la norme euclidienne :
+    $$\forall f \in \mathcal C([a,b], \Kset), \quad ||f||_2 = \sqrt{\int_a^b |f(t)|^2 dt}$$
+    \end{enumerate}
+\end{example}
+
+\begin{remark}
+    En règle générale, si on dispose d'une base $e = (e_i)_{i \in I}$ de $E$, on peut définir les normes 1, 2 et infinie par :
+    \begin{align*}
+        ||x||_1 &= \sum_{i \in I} |x_i| \\
+        ||x||_2 &= \sqrt{\sum_{i \in I} |x_i|^2} \\
+        ||x||_\infty &= \sup_{i \in I} |x_i|
+    \end{align*}
+    où $x = \sum_{i \in I} x_i e_i$.
+\end{remark}
+
+\begin{example}
+    Dans $\R[X]$, on peut définir les normes suivantes :
+    \begin{enumerate}
+        \item $||P||_1 = \sum_{0 \le i \le \deg(P)} |a_i|$
+        \item $||P||_\infty = \sup_{t \in [0,1]} |P(t)|$
+    \end{enumerate}
+\end{example}
+
+\section{Distance associée à une norme}
+
+\begin{definition}
+    Une distance $d$ sur $E$ est une application de la forme :
+    $$d : E \times E \to \R^+, (x,y) \mapsto d(x,y)$$
+    telle que :
+    \begin{enumerate}
+        \item $d(x,y) = 0 \iff x = y$ (séparation).
+        \item $\forall x,y \in E, d(x,y) = d(y,x)$ (symétrie).
+        \item $\forall x,y,z \in E, d(x,z) \le d(x,y) + d(y,z)$ (inégalité triangulaire).
+    \end{enumerate}
+\end{definition}
+
+\begin{proposition}
+    Soit $(E,||~||)$ un espace vectoriel normé. On définit la distance $d$ sur $E$ par :
+    $$\forall x,y \in E, d(x,y) = ||x-y||$$
+    Alors $d$ est une distance sur $E$.
+\end{proposition}
+
+\begin{proof}
+    \begin{enumerate}
+        \item $d(x,y) = 0 \iff ||x-y|| = 0 \iff x-y = 0 \iff x = y$.
+        \item $d(x,y) = ||x-y|| = ||-(y-x)|| = ||y-x|| = d(y,x)$.
+        \item $d(x,z) = ||x-z|| = ||(x-y) + (y-z)|| \le ||x-y|| + ||y-z|| = d(x,y) + d(y,z)$.
+    \end{enumerate}
+\end{proof}
+
+\section{Suite convergente dans un espace vectoriel normé}
+
+\begin{definition}[Suite convergente]
+    Soit $(E,||~||)$ un espace vectoriel normé. Une suite $(u_n)_{n \in \N}$ de $E$ converge vers $l \in E$ si $d(x_n,l) \to 0$ quand $n \to +\infty$, c'est-à-dire si $||u_n - l|| \to 0$ quand $n \to +\infty$.
+\end{definition}
+
+\begin{proposition}
+    Si une suite $(u_n)_{n \in \N}$ converge vers $l \in E$, alors $l$ est unique.
+\end{proposition}
+
+\begin{proof}
+    Nous allons supposer qu'il existe deux limites $l_1$ et $l_2$ de la suite $(u_n)_{n \in \N}$.
+    \begin{align*}
+        ||l_1 - l_2|| &= ||l_1 - u_n + u_n - l_2|| \\
+        &\le ||l_1 - u_n|| + ||u_n - l_2|| \\
+        &\longrightarrow_{n \to +\infty} 0
+    \end{align*}
+    Donc $||l_1 - l_2|| = 0 \implies l_1 - l_2 = 0 \implies l_1 = l_2$.
+\end{proof}
+
+\begin{example}[Suite convergente]
+    Dans $E = \mathcal C([0,1], \R)$, munit de la norme $||x||_1 = \int_0^1 |x(t)| dt$, on considère la suite $x_n(t) = t+t^n$ et $l(t) = t$. Montrons que $x_n \to l$ pour la norme $||~||_1$.
+    \begin{align*}
+        ||x_n - l||_1 &= \int_0^1 |x_n(t) - l(t)| dt \\
+        &= \int_0^1 |t+t^n - t| dt \\
+        &= \int_0^1 t^n dt = \frac{1}{n+1} \longrightarrow_{n \to +\infty} 0
+    \end{align*}
+    
+    On peut aussi montrer que $x_n \not\to l$ pour la norme $||~||_\infty = \sup_{t \in [0,1]} |x(t)|$. En effet, on a :
+    \begin{align*}
+        ||x_n - l||_\infty &= \sup_{t \in [0,1]} |x_n(t) - l(t)| \\
+        &= \sup_{t \in [0,1]} |t+t^n - t| \\
+        &= \sup_{t \in [0,1]} t^n = 1
+    \end{align*}
+
+    On peut aussi montrer que $x_n$ n'est même pas convergente pour la norme $||~||_\infty$.
+
+    En effet, supposons que $\exists L \in E$ tel que $x_n \to L$ pour la norme $||~||_\infty$. On aura la limite suivante :
+    $$\lim_{n \to +\infty} ||x_n - L||_\infty = 0$$
+    Or on sait que $\forall t \in [0,1]$ :
+    $$|x_n(t) - L(t)| \le ||x_n - L||_\infty \longrightarrow_{n \to +\infty} 0$$
+    Donc $\forall t \in [0,1], x_n(t) \to L(t)$ quand $n \to +\infty$. En particulier :
+    $$L(t) = \lim_{n \to +\infty} x_n(t) = \lim_{n \to +\infty} (t + t^n) = \begin{cases}
+    t & \text{si } t \in [0,1[\\
+    2 & \text{si } t = 1
+    \end{cases}$$
+    Donc $L$ n'est pas continue en $t=1$, ce qui contredit le fait que $L \in E = \mathcal C([0,1], \R)$. Donc $x_n$ n'est pas convergente pour la norme $||~||_\infty$.
+\end{example}
+
+\begin{attention}
+    On conclut de l'exemple précédent que la convergence d'une suite dépend de la norme choisie. En particulier, une suite peut converger pour une norme et ne pas converger pour une autre norme.
+\end{attention}
+
+\begin{definition}[Suite divergente]
+    Une suite $(x_n)_{n \in \N}$ d'un espace vectoriel normé $E$ est dite \emph{divergente} si elle n'est pas convergente.
+\end{definition}
+
+\begin{example}
+    Dans $(\C, ||~||)$, on peut montrer que $(x^n)_{n \ge 0}$ est divergente pour la norme valeur absolue (donc la norme euclidienne) si $x \ne 1$. Supposons par l'absurde que $(x^n)_{n \ge 0}$ converge vers $l \in \C$. Alors on aura :
+    $$x^{n+1} = x^n \cdot x \longrightarrow_{n \to +\infty} l \cdot x$$
+    Donc $L = Lx$, et comme $L \ne 0$ (car $x^n \ne 0$ pour tout $n$), on aura $x = 1$, ce qui contredit l'hypothèse. Donc $(x^n)_{n \ge 0}$ est divergente pour la norme valeur absolue si $x \ne 1$.
+
+    On peut aussi montrer que toute matrice $A \in \mathcal M_n(\R)$ nilpotente est divergente pour n'importe quelle norme sur $\mathcal M_n(\R)$. En effet, on a :
+    $$\forall k \ge n, d(A^k, 0) = ||A^k - 0|| = 0$$
+    D'où $A^k \to 0$ pour la norme $||~||$. Donc $A^k$ est convergente pour la norme $||~||$.
+\end{example}
+
+\begin{exercise}
+    \begin{enumerate}
+        \item On définit la norme $N_1$ sur $\R[X]$ par $N_1(P) = \int_0^1 P(t)\, dt$. Montrer que $X^n \to 0$ quand $n \to +\infty$ pour la norme $N_1$.
+        \item On définit la norme $N$ par $N(P) = |P(1)| + \max_{t \in [0,1]} |P'(t)|$.
+        \begin{enumerate}
+            \item Montrer que $N$ est une norme sur $\R[X]$.
+            \item Étudier la convergence de la suite $(X^n)_{n \in \N}$ pour la norme $N$.
+        \end{enumerate}
+    \end{enumerate}
+\end{exercise}
+
+\begin{correction}
+    \textbf{Complément :} On peut aussi définir la norme $P$ en posant $\max_{t \in [0,\frac12]} |P'(t)|$ à la place de $\max_{t \in [0,1]} |P'(t)|$. En effet, $||P|| = v \implies P(1) = 0$ et $\max_{t \in [0,\frac12]} |P'(t)| = 0 \implies P' = 0 \implies P$ est constante. Donc $P(X) - P(0) = 0$ et donc $P$ admet une infinité de racines dans $[0,\frac12]$, ce qui implique que $P = 0$. On vérifie facilement les deux autres propriétés d'une norme.
+\end{correction}
+
+\chapter{Normes équivalentes}
+
+\section{Définitions et propriétés de base}
+
+\begin{definition}
+    Soient $N$ et $N'$ deux normes sur un espace vectoriel normé $E$. On dit que $N$ et $N'$ sont équivalentes si $\exists \alpha, \beta > 0$ tels que :
+    $$\forall x \in E, \beta N(x) \le N'(x) \le \alpha N(x)$$
+    On notera $N' \sim N$.
+\end{definition}
+
+\begin{remark}
+    La relation $N' \sim N$ est une relation d'équivalence sur l'ensemble des normes sur $E$.
+\end{remark}
+
+\begin{proof}
+    On doit vérifier les propriétés de réflexivité, symétrie et transitivité.
+    \begin{enumerate}
+        \item Réflexivité : On a $N \sim N$ car on peut prendre $\alpha = \beta = 1$.
+        \item Symétrie : Si $N' \sim N$, alors $\exists \alpha, \beta > 0$ tels que $\forall x \in E, \beta N(x) \le N'(x) \le \alpha N(x)$. Donc $\forall x \in E, \frac{1}{\alpha} N'(x) \le N(x) \le \frac{1}{\beta} N'(x)$, donc $N \sim N'$.
+        \item Transitivité : Si $N' \sim N$ et $N'' \sim N'$, alors :
+        \begin{align*}
+            \exists \alpha, \beta > 0, \forall x \in E, \beta N(x) \le N'(x) \le \alpha N(x)\\
+            \exists \gamma, \delta > 0, \forall x \in E, \delta N'(x) \le N''(x) \le \gamma N'(x)
+        \end{align*}
+        Donc $\forall x \in E, \delta \beta N(x) \le N''(x) \le \gamma \alpha N(x)$, donc $N'' \sim N$.
+    \end{enumerate}
+\end{proof}
+
+\begin{proposition}
+    Si $\dim E = n$ alors les normes 1, 2 et infinies associés à la base $e = (e_1, \dots, e_n)$ sont équivalentes.
+\end{proposition}
+
+\begin{remark}
+    En dimension infinie, les normes ne sont pas forcément équivalentes. Par exemple, dans $\R[X]$ où $e = (X^n)_{n \in \N}$, on suppose par l'absurde que $||~||_1 \sim ||~||_\infty$. On sait déjà que $||~||_\infty \le ||~||_1$. Supposons par l'absurde qu'il existe $c > 0$ tel que $||P||_1 \le c ||P||_\infty$ pour tout $P \in \R[X]$. Alors on aura en particulier pour $P_n = \sum_{k=0}^n X^k$ :
+    $$||P_n||_1 = n+1 \le c ||P_n||_\infty = c$$
+    Ce qui est absurde puisque $n+1 \to +\infty$ quand $n \to +\infty$. Donc $||~||_1 \not\sim ||~||_\infty$.
+\end{remark}
+
+% 25112026
+
+\begin{proposition}
+    Si deux normes $N$ et $N'$ sur un espace vectoriel normé $E$ sont équivalentes, alors les propriétés suivantes sont équivalentes :
+    \begin{enumerate}
+        \item $\exists \alpha > 0, N' \le \alpha N$.
+        \item Toute suite $(x_n)_{n \in \N}$ de $E$ qui converge pour la norme $N$ converge aussi pour la norme $N'$. Ce n'est pas seulement vrai pour la convergence vers 0, mais pour toute limite $l$.
+    \end{enumerate}
+\end{proposition}
+
+\begin{proof}
+    Soient $N$ et $N'$ deux normes équivalentes sur $E$.
+    \begin{enumerate}
+        \item $(1) \implies (2)$ : Soit $(u_n) \in E^\N$ telle que $u_n \to 0$ pour la norme $N$. On sait que $\exists \alpha > 0, N' \le \alpha N$. Donc $N'(u_n) \le \alpha N(u_n) \to 0$ quand $n \to +\infty$. Donc $u_n \to 0$ pour la norme $N'$.
+        \item $(2) \implies (1)$ : Supposons que $(1)$ est fausse.
+        
+        On a donc $\forall \alpha > 0, N' \not\le \alpha N$, donc $\forall \alpha > 0, \exists x \in E, N'(X) > \alpha N(X)$.
+        
+        Alors, en particulier, en posant $\alpha = n$ pour tout $n \in \N^*$, il existe $u_n \in E$ tel que $N'(u_n) > n N(u_n)$.
+
+        On considère la fraction $\frac{N(x_n)}{N'(x_n)} < \frac{1}{n}$. On peut supposer que $u_n \neq 0$ pour tout $n \in \N^*$. On pose $y_n = \frac{x_n}{N'(x_n)}$. Alors $y_n \to 0$ pour la norme $N$ et $N'(y_n) = 1$. Donc $(y_n)$ ne converge pas vers 0 pour la norme $N'$, ce qui contredit l'hypothèse $(2)$.
+    \end{enumerate}
+
+    En ce qui concerne la convergence vers une limite $l \in E$, on peut considérer la suite $(u_n - l)_{n \in \N}$. On aura $N'(u_n - l) \le \alpha N(u_n - l) \to 0$ quand $n \to +\infty$, donc $u_n \to l$ pour la norme $N'$ si et seulement si $u_n \to l$ pour la norme $N$.
+\end{proof}
+
+\begin{consequence}
+    Si une suite converge vers 0 pour une norme $N$ si et seulement si elle converge vers 0 pour $N'$, alors cela équivaut à dire que les normes $N$ et $N'$ sont équivalentes.
+\end{consequence}
+
+\begin{proof}
+    En effet, si une suite converge vers 0 pour une norme $N$ si et seulement si elle converge vers 0 pour $N'$, alors cela équivaut à dire que $\exists \alpha > 0$ tel que $N' \le \alpha N$ et $\exists \beta > 0, N \le \beta N'$, donc $\exists \alpha, \beta > 0$ tels que $\frac{1}{\beta} N' \le N \le \alpha N'$, ce qui est la définition de l'équivalence des normes $N' \sim N$.
+\end{proof}
+
+\begin{consequence}
+    Deux normes définissent les mêmes suites convergentes avec conservation de la limite si et seulement si elles sont équivalentes.
+\end{consequence}
+
+\section{Théorème de Bolzano-Weierstrass}
+
+\begin{rappel}
+    Dans $\R$, on peut extraire de toute suite de réels bornée une sous-suite convergente, c'est-à-dire que $\exists \varphi \nearrow$ telle que $(x_{\varphi(n)})_{n \in \N}$ converge. C'est le théorème de Bolzano-Weierstrass.
+
+    Dans $\C$, on considère la suite $(z_n)$ bornée et on écrit $z_n = x_n + i y_n$ avec $x_n, y_n \in \R$. Alors $(x_n)$ et $(y_n)$ sont bornées. On peut appliquer le théorème de Bolzano-Weierstrass à $(x_n)$ pour obtenir une sous-suite $(x_{\varphi(n)})$ convergente. On peut faire de même pour $(y_{\varphi(n)})$ pour obtenir une sous-suite $(y_{\psi(n)})$ convergente. Alors $(z_{\psi \circ \varphi(n)})$ est une sous-suite de $(z_n)$ convergente, qui converge vers $l = l_1 + i l_2$ avec $l_1, l_2 \in \R$.
+\end{rappel}
+
+\begin{property}
+    On considère $(E,||~||)$ un espace vectoriel normé. Soit $(u_n) \in E^\N, (v_n) \in E^\N$ deux suites telles que :
+    $$u_n \longrightarrow_{n \to +\infty} a \quad \et \quad v_n \longrightarrow_{n \to +\infty} b.$$
+    On a alors, pour tout $\lambda \in \Kset$ :
+    $$\lambda u_n + v_n \longrightarrow_{n \to +\infty} \lambda a + b.$$
+\end{property}
+
+\begin{proof}
+    On a $u_n \to a$, c'est-à-dire que $||u_n - a|| \to 0$ quand $n \to +\infty$. De même, $v_n \to b$, c'est-à-dire que $||v_n - b|| \to 0$ quand $n \to +\infty$. On a donc :
+    \begin{align*}
+        ||\lambda u_n + v_n - (\lambda a + b)|| &= ||\lambda (u_n - a) + (v_n - b)|| \\
+        &\le |\lambda| \, ||u_n - a|| + ||v_n - b|| \\
+        &\longrightarrow_{n \to +\infty} 0.
+    \end{align*}
+    Le résultat est valable parce qu'on travaillait dans $\R$. Comme la limite de la somme est la somme des limites dans $\R$, on a pu démontrer que la somme des limites est la limite de la somme dans un espace vectoriel normé quelconque $E$.
+\end{proof}
+
+\begin{proposition}
+    Soit $(E,||~||)$ un espace vectoriel normé.
+    \begin{enumerate}
+        \item $\forall x,y \in E$, $\left|||x||-||y||\right| \le ||x-y||$.
+        \item Si $u_n \to l$ pour la norme $||~||$, alors $||u_n|| \to ||l||$.
+    \end{enumerate}
+\end{proposition}
+
+\begin{proof}
+    \begin{enumerate}
+        \item On a $||x|| = ||(x-y) + y|| \le ||x-y|| + ||y||$, donc $||x|| - ||y|| \le ||x-y||$. De même, $||y|| - ||x|| \le ||y-x|| = ||x-y||$. Donc $\left|||x||-||y||\right| \le ||x-y||$.
+        \item On a $|\,||u_n|| - ||l||\,| \le ||u_n - l|| \to 0$ quand $n \to +\infty$, donc $||u_n|| \to ||l||$.
+    \end{enumerate}
+\end{proof}
+
+\begin{attention}
+    En général, la réciproque de la deuxième propriété précédente n'est pas vraie.
+    
+    % Par exemple, dans $\R[X]$ avec la norme $||P||_1 = \int_0^1 P(t) dt$, on a $||nX^n||_1 = \frac{n}{n+1} \to 1 = ||-1||_1$ quand $n \to +\infty$, mais $nX^n \not\to 1$ pour la norme $||~||_1$.
+    
+    % En effet, $||nX^n - 1||_1 = \int_0^1 |nX^n - 1| dt = \int_0^{(1/n)^{1/n}} (1 - nX^n) dt + \int_{(1/n)^{1/n}}^1 (nX^n - 1) dt = \frac{2}{n+1} + 1 - \frac{2}{n+1} = 1$.
+
+    % exemple raté?
+\end{attention}
+
+\begin{remark}
+    Pour $l = 0$, on a bien $||u_n|| \to 0$ si et seulement si $u_n \to 0$.
+\end{remark}
+
+\begin{proposition}
+    $E$ est un $\Kset$-espace vectoriel normé de dimension finie $n \in \N^*$. Soit $e= (e_1, \dots, e_n)$ une base de $E$. On munit $E$ de la norme infinie $||~||_\infty$ définie par :
+    $$\forall x = \sum_{k=1}^n x_k e_k, \quad ||x||_\infty = \max_{1 \le k \le n} |x_k|.$$
+    Alors, toute suite bornée $(u_n)_{n \in \N}$ de $E$ admet une sous-suite convergente.
+\end{proposition}
+
+\begin{remark}
+    Le théorème de Bolzano-Weierstrass n'est pas toujours vrai dans un espace vectoriel normé de dimension infinie. Par exemple, dans l'espace vectoriel normé $(\R[X], ||~||_\infty)$ où cette norme infinie est associée à la base canonique, la suite $(X^n)_{n \in \N}$ est bornée mais n'admet pas de sous-suite convergente.
+\end{remark}
+
+\end{document}

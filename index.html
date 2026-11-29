@@ -20,6 +20,8 @@
     <meta property="og:description" content="Index des cours de mathématiques pour la promotion CPI-2A.">
     <meta property="og:type" content="website">
 
+    <link rel="shortcut icon" href="favicon.png" type="image/png">
+
     <style>
         *,
         *::before,
@@ -88,14 +90,16 @@
             align-items: center;
         }
 
-        .toolbar label {
+        .toolbar label,
+        .scans-unlock-form label {
             font-size: .85rem;
             color: #444;
             white-space: nowrap;
         }
 
         .toolbar input[type="search"],
-        .toolbar select {
+        .toolbar select,
+        .scans-unlock-form input {
             font: inherit;
             font-size: .9rem;
             padding: .25rem .5rem;
@@ -109,17 +113,22 @@
             flex: 1 1 40px;
         }
 
-        .toolbar button {
+        .toolbar button,
+        .scans-unlock-form button,
+        #scans-lock-btn {
             font: inherit;
             font-size: .85rem;
             padding: .25rem .6rem;
             border: 1px solid #aaa;
             border-radius: 3px;
             background: #f5f5f5;
+            color: #111;
             cursor: pointer;
         }
 
-        .toolbar button:hover {
+        .toolbar button:hover,
+        .scans-unlock-form button:hover,
+        #scans-lock-btn:hover {
             background: #e0e0e0;
         }
 
@@ -233,21 +242,75 @@
         /* ================================================================
            SCANS DU TABLEAU INTERACTIF (MINIMALISTE)
         ================================================================ */
+        [hidden] {
+            display: none !important;
+        }
+
         #scans-section {
             margin-top: 2rem;
             padding-top: 1rem;
             border-top: 2px solid #111;
         }
 
-        #scans-section h2 {
-            font-size: 1.25rem;
-            margin-bottom: .25rem;
+        .scans-header {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: .5rem;
+            margin-bottom: .5rem;
         }
 
-        #scans-section>p {
+        #scans-section h2 {
+            font-size: 1.25rem;
+            margin: 0;
+        }
+
+        .scans-gate {
+            display: flex;
+            align-items: center;
+            gap: .9rem;
+            border: 1px solid #ddd;
+            background: #f9f9f9;
+            padding: .75rem .9rem;
+            border-radius: 3px;
+        }
+
+        .scans-gate-icon {
+            width: 48px;
+            height: 48px;
+            object-fit: contain;
+            flex-shrink: 0;
+        }
+
+        .scans-gate-body {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .scans-gate-msg {
             font-size: .9rem;
             color: #444;
-            margin-bottom: .4rem;
+            margin-bottom: .6rem;
+        }
+
+        .scans-unlock-form {
+            display: flex;
+            flex-wrap: wrap;
+            gap: .5rem;
+            align-items: center;
+        }
+
+        .scans-unlock-form input {
+            flex: 1 1 180px;
+            max-width: 280px;
+        }
+
+        .scans-error {
+            color: #b00020;
+            font-size: .85rem;
+            margin-top: .45rem;
+            margin-bottom: 0;
         }
 
         .scan-chapter {
@@ -371,9 +434,14 @@
                 width: auto;
             }
 
-            .toolbar {
+            .toolbar,
+            .scans-unlock-form {
                 flex-direction: column;
                 align-items: stretch;
+            }
+
+            .scans-unlock-form input {
+                max-width: none;
             }
         }
 
@@ -389,7 +457,9 @@
             }
 
             .skip-link,
-            .toolbar {
+            .toolbar,
+            #scans-gate,
+            #scans-lock-btn {
                 display: none;
             }
         }
@@ -500,7 +570,6 @@
                  <!-- grade C -->
                 <!-- pdf only -->
                  <!-- pas de résumé -->
-                <!-- 7 scans -->
                 <tr id="ch03" data-title="réduction d'un endomorphisme" data-num="3">
                     <td class="col-num" data-label="N°">
                         3<a class="anchor-link" href="#ch03" aria-label="Lien direct vers le chapitre 3">#</a>
@@ -516,57 +585,162 @@
                     </td>
                     <td class="col-link na" data-label="Résumé">N/A</td>
                     <td class="col-link" data-label="Scans">
-                        <a href="#scans-ch03" aria-label="Voir les scans du CH03">7 scans</a>
+                        <a href="#scans-ch03" aria-label="Voir les scans du CH03">9 scans</a>
                     </td>
                     <td class="col-link" data-label="Source (.tex)">
                         <a href="261012 CH03.tex" aria-label="Code source LaTeX CH03">LaTeX</a>
+                    </td>
+                </tr>
+
+                <!-- chapitre 4 : espaces vectoriels normés -->
+                 <!-- grade wip -->
+                <!-- pdf only -->
+                 <!-- pas de résumé -->
+                <tr id="ch04" data-title="espaces vectoriels normés" data-num="4">
+                    <td class="col-num" data-label="N°">
+                        4<a class="anchor-link" href="#ch04" aria-label="Lien direct vers le chapitre 4">#</a>
+                    </td>
+                    <td data-label="Titre">Espaces vectoriels normés</td>
+                    <td class="col-link" data-label="Grade">WIP</td>
+                    <td class="col-link" data-label="PDF">
+                        <a href="261119 CH04.pdf" aria-label="PDF CH04 : Espaces vectoriels normés"
+                            type="application/pdf">PDF</a>
+                    </td>
+                    <td class="col-link" data-label="Web">
+                        <span class="na">N/A</span>
+                    </td>
+                    <td class="col-link na" data-label="Résumé">N/A</td>
+                    <td class="col-link" data-label="Scans">
+                        <a href="#scans-ch04" aria-label="Voir les scans du CH04">2 scans</a>
+                    </td>
+                    <td class="col-link" data-label="Source (.tex)">
+                        <a href="261119 CH04.tex" aria-label="Code source LaTeX CH04">LaTeX</a>
                     </td>
                 </tr>
             </tbody>
         </table>
 
         <!-- ============================================================
-             SECTION SCANS DU TABLEAU INTERACTIF
+             SECTION SCANS DU TABLEAU INTERACTIF (PROTÉGÉE)
         ============================================================ -->
-        <!-- <section id="scans-section" aria-labelledby="scans-heading">
-            <h2 id="scans-heading">Scans bruts du tableau interactif</h2> -->
+        <section id="scans-section" aria-labelledby="scans-heading">
+            <div class="scans-header">
+                <h2 id="scans-heading">Scans bruts du tableau interactif</h2>
+                <button type="button" id="scans-lock-btn" hidden>Verrouiller</button>
+            </div>
 
-            <!-- CH01 : Algèbre engendrée -->
-            <!-- <details class="scan-chapter" id="scans-ch01" data-num="1" data-title="algèbre engendrée" open>
-                <summary>CH01 — Algèbre engendrée (2 séances)</summary>
-                <ul class="scan-list">
-                    <li>
-                        <a href="260909 CH01 Scan 1.pdf" type="application/pdf">Séance 1 (PDF)</a>
-                        <span class="scan-date">— écrit le <time datetime="2026-09-09">09/09/2026</time></span>
-                    </li>
-                    <li>
-                        <a href="260909 CH01 Scan 2.pdf" type="application/pdf">Séance 2 (PDF)</a>
-                        <span class="scan-date">— écrit le <time datetime="2026-09-17">17/09/2026</time></span>
-                    </li>
-                </ul>
-            </details> -->
+            <div id="scans-gate" class="scans-gate">
+                <img class="scans-gate-icon" src="locked_icon.png" alt="" aria-hidden="true">
+                <div class="scans-gate-body">
+                    <!-- <p class="scans-gate-msg">
+                        Accès restreint à la promotion 2030.
+                    </p> -->
+                    <form id="scans-unlock-form" class="scans-unlock-form">
+                        <input type="password" id="scans-password-input" autocomplete="off"
+                            placeholder="Mot de passe…" required>
+                        <button type="submit">Déverrouiller</button>
+                    </form>
+                    <p id="scans-error" class="scans-error" role="alert" hidden>Mot de passe incorrect.</p>
+                </div>
+            </div>
 
-            <!-- CH02 : Codimension et dualité -->
-            <!-- <details class="scan-chapter" id="scans-ch02" data-num="2" data-title="codimension et dualité">
-                <summary>CH02 — Codimension et dualité (2 séances)</summary>
-                <ul class="scan-list">
-                    <li>
-                        <a href="260921 CH02 Scan 1.pdf" type="application/pdf">Séance 1 (PDF)</a>
-                        <span class="scan-date">— écrit le <time datetime="2026-09-21">21/09/2026</time></span>
-                    </li>
-                    <li>
-                        <a href="260921 CH02 Scan 2.pdf" type="application/pdf">Séance 2 (PDF)</a>
-                        <span class="scan-date">— écrit le <time datetime="2026-09-28">28/09/2026</time></span>
-                    </li>
-                </ul>
-            </details> -->
+            <div id="scans-content" hidden></div>
 
-            <!-- CH00 : Révision de l'algèbre -->
-            <!-- <details class="scan-chapter" id="scans-ch00" data-num="0" data-title="révision de l'algèbre">
-                <summary>CH00 — Révision de l'algèbre (0 séance)</summary>
-                <p class="na">Aucun scan manuscrit disponible pour ce chapitre.</p>
-            </details> -->
-        <!-- </section> -->
+            <template id="scans-template">
+                <!-- CH00 : Révision de l'algèbre -->
+                <details class="scan-chapter" id="scans-ch00" data-num="0" data-title="révision de l'algèbre">
+                    <summary>CH00 — Révision de l'algèbre (0 séance)</summary>
+                    <p class="na">Aucun scan manuscrit disponible pour ce chapitre.</p>
+                </details>
+                <!-- CH01 : Algèbre engendrée -->
+                <details class="scan-chapter" id="scans-ch01" data-num="1" data-title="algèbre engendrée" open>
+                    <summary>CH01 — Algèbre engendrée (2 séances)</summary>
+                    <ul class="scan-list">
+                        <li>
+                            <a href="Scans bruts/CH01/260909 CH01 Scan 1.pdf" type="application/pdf">Séance 1 (PDF)</a>
+                            <span class="scan-date">— écrit le <time datetime="2026-09-09">09/09/2026</time></span>
+                        </li>
+                        <li>
+                            <a href="Scans bruts/CH01/260909 CH01 Scan 2.pdf" type="application/pdf">Séance 2 (PDF)</a>
+                            <span class="scan-date">— écrit le <time datetime="2026-09-17">17/09/2026</time></span>
+                        </li>
+                    </ul>
+                </details>
+
+                <!-- CH02 : Codimension et dualité -->
+                <details class="scan-chapter" id="scans-ch02" data-num="2" data-title="codimension et dualité">
+                    <summary>CH02 — Codimension et dualité (2 séances)</summary>
+                    <ul class="scan-list">
+                        <li>
+                            <a href="Scans bruts/CH02/260921 CH02 Scan 1.pdf" type="application/pdf">Séance 1 (PDF)</a>
+                            <span class="scan-date">— écrit le <time datetime="2026-09-21">21/09/2026</time></span>
+                        </li>
+                        <li>
+                            <a href="Scans bruts/CH02/260921 CH02 Scan 2.pdf" type="application/pdf">Séance 2 (PDF)</a>
+                            <span class="scan-date">— écrit le <time datetime="2026-09-28">28/09/2026</time></span>
+                        </li>
+                    </ul>
+                </details>
+
+                <!-- CH03 : Réduction d'un endomorphisme -->
+                <details class="scan-chapter" id="scans-ch03" data-num="3" data-title="réduction d'un endomorphisme">
+                    <summary>CH03 — Réduction d'un endomorphisme (9 séances)</summary>
+                    <ul class="scan-list">
+                        <li>
+                            <a href="Scans bruts/CH03/CH03 Scan 261012.pdf" type="application/pdf">Séance 1 (PDF)</a>
+                            <span class="scan-date">— écrit le <time datetime="2026-10-12">12/10/2026</time></span>
+                        </li>
+                        <li>
+                            <a href="Scans bruts/CH03/CH03 Scan 261014.pdf" type="application/pdf">Séance 2 (PDF)</a>
+                            <span class="scan-date">— écrit le <time datetime="2026-10-14">14/10/2026</time></span>
+                        </li>
+                        <li>
+                            <a href="Scans bruts/CH03/CH03 Scan 261015.pdf" type="application/pdf">Séance 3 (PDF)</a>
+                            <span class="scan-date">— écrit le <time datetime="2026-10-15">15/10/2026</time></span>
+                        </li>
+                        <li>
+                            <a href="Scans bruts/CH03/CH03 Scan 261019.pdf" type="application/pdf">Séance 4 (PDF)</a>
+                            <span class="scan-date">— écrit le <time datetime="2026-10-19">19/10/2026</time></span>
+                        </li>
+                        <li>
+                            <a href="Scans bruts/CH03/CH03 Scan 261021.pdf" type="application/pdf">Séance 5 (PDF)</a>
+                            <span class="scan-date">— écrit le <time datetime="2026-10-21">21/10/2026</time></span>
+                        </li>
+                        <li>
+                            <a href="Scans bruts/CH03/CH03 Scan 261028.pdf" type="application/pdf">Séance 6 (PDF)</a>
+                            <span class="scan-date">— écrit le <time datetime="2026-10-28">28/10/2026</time></span>
+                        </li>
+                        <li>
+                            <a href="Scans bruts/CH03/CH03 Scan 261029.pdf" type="application/pdf">Séance 7 (PDF)</a>
+                            <span class="scan-date">— écrit le <time datetime="2026-10-29">29/10/2026</time></span>
+                        </li>
+                        <li>
+                            <a href="Scans bruts/CH03/CH03 Scan 261116.pdf" type="application/pdf">Séance 8 (PDF)</a>
+                            <span class="scan-date">— écrit le <time datetime="2026-11-16">16/11/2026</time></span>
+                        </li>
+                        <li>
+                            <a href="Scans bruts/CH03/CH03-04 Scan 261119.pdf" type="application/pdf">Séance 9 (PDF)</a>
+                            <span class="scan-date">— écrit le <time datetime="2026-11-19">19/11/2026</time></span>
+                        </li>
+                    </ul>
+                </details>
+
+                <!-- CH04 : Espaces vectoriels normés -->
+                <details class="scan-chapter" id="scans-ch04" data-num="4" data-title="espaces vectoriels normés">
+                    <summary>CH04 — Espaces vectoriels normés (2 séances)</summary>
+                    <ul class="scan-list">
+                        <li>
+                            <a href="Scans bruts/CH04/CH03-04 Scan 261119.pdf" type="application/pdf">Séance 1 (PDF)</a>
+                            <span class="scan-date">— écrit le <time datetime="2026-11-19">19/11/2026</time></span>
+                        </li>
+                        <li>
+                            <a href="Scans bruts/CH04/CH04 Scan 261125.pdf" type="application/pdf">Séance 2 (PDF)</a>
+                            <span class="scan-date">— écrit le <time datetime="2026-11-25">25/11/2026</time></span>
+                        </li>
+                    </ul>
+                </details>
+            </template>
+        </section>
     </main>
 
     <footer role="contentinfo">
@@ -582,6 +756,16 @@
     </footer>
 
     <script>
+        /* ================================================================
+           CONFIGURATION DU MOT DE PASSE POUR LES SCANS MANUSCRITS
+           Définissez votre propre mot de passe ci-dessous avant de publier.
+        ================================================================ */
+        const SCANS_PASSWORD = '2030';
+        // I KNOW YOU CAN FIND THE PASSWORD VERY EASILY
+        // THIS WAS DONE TO HAVE AT LEAST (ONE) LAYER OF PROTECTION
+        // AGAINST CASUAL VISITORS. ENJOY THE SCANS I GUESS BRUHBRUH
+        const SCANS_STORAGE_KEY = 'maths_cpi2a_scans_auth';
+
         /* ================================================================
            TITLE SEARCH FILTER
         ================================================================ */
@@ -601,8 +785,8 @@
             });
             noResults.style.display = visible === 0 ? 'block' : 'none';
 
-            // Filtrer également les sections de scans du tableau interactif
-            const scanCards = document.querySelectorAll('.scan-chapter');
+            // Filtrer également les sections de scans du tableau interactif (si déverrouillées)
+            const scanCards = document.querySelectorAll('#scans-content .scan-chapter');
             scanCards.forEach(card => {
                 const title = (card.dataset.title || '').toLowerCase();
                 const num = (card.dataset.num || '').toLowerCase();
@@ -628,6 +812,18 @@
         const thNum = document.getElementById('th-num');
         let sortDir = 'none'; // 'asc' | 'desc'
 
+        function sortScansCards() {
+            const scansContent = document.getElementById('scans-content');
+            if (sortDir === 'none' || !scansContent) return;
+            Array.from(scansContent.querySelectorAll('.scan-chapter'))
+                .sort((a, b) => {
+                    const na = parseInt(a.dataset.num || '0', 10);
+                    const nb = parseInt(b.dataset.num || '0', 10);
+                    return sortDir === 'asc' ? na - nb : nb - na;
+                })
+                .forEach(card => scansContent.appendChild(card));
+        }
+
         thNum.addEventListener('click', () => {
             sortDir = sortDir === 'asc' ? 'desc' : 'asc';
             thNum.classList.toggle('sort-asc', sortDir === 'asc');
@@ -643,35 +839,145 @@
                 .forEach(r => tbody.appendChild(r));
 
             // Trier également les sections de scans dans le même ordre
-            const scansSection = document.getElementById('scans-section');
-            if (scansSection) {
-                Array.from(scansSection.querySelectorAll('.scan-chapter'))
-                    .sort((a, b) => {
-                        const na = parseInt(a.dataset.num || '0', 10);
-                        const nb = parseInt(b.dataset.num || '0', 10);
-                        return sortDir === 'asc' ? na - nb : nb - na;
-                    })
-                    .forEach(card => scansSection.appendChild(card));
-            }
+            sortScansCards();
         });
 
         /* ================================================================
-           ACCÈS DIRECT AUX SCANS
+           PROTECTION ET ACCÈS DIRECT AUX SCANS
         ================================================================ */
+        const scansSection = document.getElementById('scans-section');
+        const scansGate = document.getElementById('scans-gate');
+        const scansForm = document.getElementById('scans-unlock-form');
+        const scansPasswordInput = document.getElementById('scans-password-input');
+        const scansError = document.getElementById('scans-error');
+        const scansContent = document.getElementById('scans-content');
+        const scansTemplate = document.getElementById('scans-template');
+        const scansLockBtn = document.getElementById('scans-lock-btn');
+
+        let scansUnlocked = false;
+        let pendingScanTarget = null;
+
+        function hashToken(str) {
+            let hash = 2166136261;
+            for (let i = 0; i < str.length; i++) {
+                hash ^= str.charCodeAt(i);
+                hash = Math.imul(hash, 16777619);
+            }
+            return (hash >>> 0).toString(16);
+        }
+
+        function getStoredToken() {
+            try {
+                return sessionStorage.getItem(SCANS_STORAGE_KEY);
+            } catch {
+                return null;
+            }
+        }
+
+        function setStoredToken(token) {
+            try {
+                if (token === null) {
+                    sessionStorage.removeItem(SCANS_STORAGE_KEY);
+                } else {
+                    sessionStorage.setItem(SCANS_STORAGE_KEY, token);
+                }
+            } catch {
+                // Ignore si sessionStorage est indisponible
+            }
+        }
+
         function openScan(targetId) {
-            const card = document.querySelector(targetId);
+            if (!scansUnlocked) {
+                pendingScanTarget = targetId;
+                scansSection.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+                scansPasswordInput.focus({ preventScroll: true });
+                return;
+            }
+            const id = targetId.startsWith('#') ? targetId.slice(1) : targetId;
+            const card = id ? document.getElementById(id) : null;
             if (card && card.tagName === 'DETAILS') {
                 card.open = true;
                 card.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
             }
         }
 
+        function unlockScans(targetId = null) {
+            if (!scansUnlocked) {
+                scansContent.appendChild(scansTemplate.content.cloneNode(true));
+                scansUnlocked = true;
+                scansGate.hidden = true;
+                scansContent.hidden = false;
+                scansLockBtn.hidden = false;
+                scansError.hidden = true;
+                scansPasswordInput.removeAttribute('aria-invalid');
+                scansPasswordInput.value = '';
+                sortScansCards();
+                applyFilter();
+            }
+
+            const target = targetId || pendingScanTarget;
+            pendingScanTarget = null;
+            if (target) {
+                openScan(target);
+            }
+        }
+
+        function lockScans() {
+            setStoredToken(null);
+            scansUnlocked = false;
+            pendingScanTarget = null;
+            scansContent.innerHTML = '';
+            scansContent.hidden = true;
+            scansLockBtn.hidden = true;
+            scansGate.hidden = false;
+            scansError.hidden = true;
+            scansPasswordInput.removeAttribute('aria-invalid');
+            scansPasswordInput.value = '';
+            scansPasswordInput.focus();
+        }
+
+        scansForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            if (scansPasswordInput.value === SCANS_PASSWORD) {
+                setStoredToken(hashToken(SCANS_PASSWORD));
+                unlockScans();
+            } else {
+                scansError.hidden = false;
+                scansPasswordInput.setAttribute('aria-invalid', 'true');
+                scansPasswordInput.focus();
+                scansPasswordInput.select();
+            }
+        });
+
+        scansPasswordInput.addEventListener('input', () => {
+            if (!scansError.hidden) {
+                scansError.hidden = true;
+                scansPasswordInput.removeAttribute('aria-invalid');
+            }
+        });
+
+        scansLockBtn.addEventListener('click', lockScans);
+
         document.querySelectorAll('a[href^="#scans-"]').forEach(link => {
-            link.addEventListener('click', () => {
+            link.addEventListener('click', (e) => {
                 const href = link.getAttribute('href');
-                if (href) openScan(href);
+                if (!href) return;
+                if (!scansUnlocked) {
+                    e.preventDefault();
+                }
+                openScan(href);
             });
         });
+
+        window.addEventListener('hashchange', () => {
+            if (window.location.hash && window.location.hash.startsWith('#scans-')) {
+                openScan(window.location.hash);
+            }
+        });
+
+        if (getStoredToken() === hashToken(SCANS_PASSWORD)) {
+            unlockScans();
+        }
 
         if (window.location.hash && window.location.hash.startsWith('#scans-')) {
             openScan(window.location.hash);

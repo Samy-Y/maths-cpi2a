@@ -24,6 +24,7 @@ Dans tout ce chapitre, $\Kset$ désigne le corps $\R$ ou $\C$, et $E$ désigne u
 % ======================================================================
 
 % \section{Motivation : pourquoi étudier les sous-espaces stables ?}
+% hi
 
 % \begin{remark}[Idée directrice du chapitre et lien avec les matrices par blocs]
 % Avant même d'introduire les vecteurs propres, il est naturel de se demander comment simplifier l'étude d'un endomorphisme $u \in \mathcal{L}(E)$ lorsque l'espace $E$ est de grande dimension.
@@ -2711,5 +2712,487 @@ Soit $u \in \mathcal{L}(E)$ ($\dim E < +\infty$). Alors $u$ est trigonalisable s
 \begin{exercise}
     Soit $u \in \mathcal L(E)$ trigonalisable tel que $\pi_u = X^2$. Montrer qu'il existe $\epsilon$ une base de $E$ telle que $\Mat_\epsilon(u) = \begin{pmatrix} J_2 & 0 & \dots & 0 \\ 0 & 0 & \dots & 0 \\ \vdots & \vdots & \ddots & \vdots \\ 0 & 0 & \dots & 0 \end{pmatrix}$ où $J_2 = \begin{pmatrix} 0 & 1 \\ 0 & 0 \end{pmatrix}$.
 \end{exercise}
+
+% ======================================================================
+% SÉANCE DU 16/11 : SOUS-ESPACES CARACTÉRISTIQUES ET DÉCOMPOSITION DE DUNFORD
+% ======================================================================
+\newpage\chapter{Sous-espaces caractéristiques et décomposition de Dunford}
+
+\section{Sous-espaces caractéristiques}
+
+\begin{exercise}[2][Dimension d'un sous-espace caractéristique]
+Soit $u \in \mathcal{L}(E)$ tel que $\chi_u(X) = (\lambda - X)^m \psi(X)$ avec $\psi(\lambda) \ne 0$. On pose :
+\[
+F = \Ker\big((u - \lambda \Id_E)^m\big) \quad \et \quad G = \Ker\big(\psi(u)\big).
+\]
+\begin{enumerate}
+    \item Vérifier que $E = F \oplus G$ et que $F$ et $G$ sont stables par $u$.
+    \item Montrer que $\chi_{\left.u\right|_F}(X) = (\lambda - X)^d$ (avec $d = \dim(F)$) et $\chi_{\left.u\right|_G}(\lambda) \ne 0$.
+    \item En déduire que $\dim(F) = m$.
+\end{enumerate}
+\end{exercise}
+
+\begin{correction}
+\begin{enumerate}
+    \item Par le théorème de Cayley-Hamilton, $\chi_u(u) = 0_{\mathcal{L}(E)}$, donc :
+    \[
+    E = \Ker(0_{\mathcal{L}(E)}) = \Ker\big(\chi_u(u)\big).
+    \]
+    Or $\psi(\lambda) \ne 0 \implies (\lambda - X)^m \wedge \psi(X) = 1$. D'après le théorème de décomposition des noyaux (TDN) :
+    \[
+    E = \Ker\big((u - \lambda \Id_E)^m\big) \oplus \Ker\big(\psi(u)\big) = F \oplus G.
+    \]
+    De plus, $(u - \lambda \Id_E)^m$ est un polynôme en $u$, donc il commute avec $u$ : son noyau $F = \Ker\big((u - \lambda \Id_E)^m\big)$ est stable par $u$. De même, $\psi(u)$ commute avec $u$, donc $G = \Ker\big(\psi(u)\big)$ est stable par $u$.
+
+    \item Soit $\eps = (\eps_F, \eps_G)$ une base de $E$ adaptée à la décomposition $E = F \oplus G$, où $\eps_F$ est une base de $F$ et $\eps_G$ est une base de $G$.
+    Comme $u(F) \subset F$ et $u(G) \subset G$, la matrice de $u$ dans la base $\eps$ est diagonale par blocs :
+    \[
+    A = \Mat_\eps(u) =
+    \begin{pmatrix}
+    A_F & 0 \\
+    0 & A_G
+    \end{pmatrix},
+    \quad \text{où } A_F = \Mat_{\eps_F}(\left.u\right|_F) \et A_G = \Mat_{\eps_G}(\left.u\right|_G).
+    \]
+    Par calcul du déterminant par blocs :
+    \[
+    \chi_u(X) = \det(A - X I_n) =
+    \begin{vmatrix}
+    A_F - X I_d & 0 \\
+    0 & A_G - X I_{n-d}
+    \end{vmatrix}
+    = \chi_{\left.u\right|_F}(X) \cdot \chi_{\left.u\right|_G}(X).
+    \]
+    On a ainsi $\chi_u(X) = (\lambda - X)^m \psi(X) = \chi_{\left.u\right|_F}(X) \cdot \chi_{\left.u\right|_G}(X)$.
+    \begin{itemize}
+        \item Comme $F = \Ker\big((u - \lambda \Id_E)^m\big)$, on a $(\left.u\right|_F - \lambda \Id_F)^m = 0_{\mathcal{L}(F)}$. L'endomorphisme induit $\left.u\right|_F$ est donc annulé par le polynôme $(X - \lambda)^m$, qui est scindé sur $\Kset$. Par conséquent, $\left.u\right|_F$ est trigonalisable et $\Sp(\left.u\right|_F) \subset \{\lambda\}$, ce qui donne :
+        \[
+        \chi_{\left.u\right|_F}(X) = (\lambda - X)^d \quad \avec d = \dim(F).
+        \]
+        \item Comme $G = \Ker\big(\psi(u)\big)$, on a $\psi(\left.u\right|_G) = 0_{\mathcal{L}(G)}$, donc $\Sp(\left.u\right|_G) \subset \mathrm{Racines}(\psi)$. Or $\psi(\lambda) \ne 0$, donc $\lambda \notin \Sp(\left.u\right|_G)$, d'où $\chi_{\left.u\right|_G}(\lambda) \ne 0$.
+    \end{itemize}
+
+    \item On a donc :
+    \[
+    \chi_u(X) = (\lambda - X)^m \psi(X) = (\lambda - X)^d \chi_{\left.u\right|_G}(X) \quad \avec \psi(\lambda) \ne 0 \et \chi_{\left.u\right|_G}(\lambda) \ne 0.
+    \]
+    Par unicité de l'ordre de multiplicité de $\lambda$ comme racine de $\chi_u$, on conclut que $m = d$, c'est-à-dire :
+    \[
+    \dim\Ker\big((u - \lambda \Id_E)^m\big) = m.
+    \]
+\end{enumerate}
+\end{correction}
+
+\begin{definition}[Sous-espaces caractéristiques]
+Soit $u \in \mathcal{L}(E)$ et $\lambda \in \Sp(u)$ une valeur propre de multiplicité algébrique $m_\lambda$ dans $\chi_u$. Le sous-espace vectoriel
+\[
+\Ker\big((u - \lambda \Id_E)^{m_\lambda}\big)
+\]
+est appelé le \textbf{sous-espace caractéristique} de $u$ associé à la valeur propre $\lambda$. D'après l'exercice précédent, sa dimension est exactement égale à $m_\lambda$ :
+\[
+\dim\Ker\big((u - \lambda \Id_E)^{m_\lambda}\big) = m_\lambda.
+\]
+\end{definition}
+
+\begin{application}[Retrouver deux résultats classiques de réduction]
+\begin{enumerate}
+    \item \textbf{Majoration de la dimension d'un sous-espace propre :} Pour tout $\lambda \in \Sp(u)$ de multiplicité $m_\lambda$ dans $\chi_u$, on a $E_\lambda(u) = \Ker(u - \lambda \Id_E) \subset \Ker\big((u - \lambda \Id_E)^{m_\lambda}\big)$, d'où :
+    \[
+    \dim E_\lambda(u) \le \dim\Ker\big((u - \lambda \Id_E)^{m_\lambda}\big) = m_\lambda.
+    \]
+    \item \textbf{Critère de diagonalisabilité :} Supposons que $\chi_u(X) = \prod_{i=1}^r (\lambda_i - X)^{m_i}$ soit scindé sur $\Kset$ (les $\lambda_i$ étant deux à deux distincts) et que $\dim E_{\lambda_i}(u) = m_i$ pour tout $i \in [\![1, r]\!]$.
+    Par le théorème de Cayley-Hamilton et le TDN (les polynômes $(X - \lambda_i)^{m_i}$ étant deux à deux premiers entre eux) :
+    \[
+    E = \Ker(0_{\mathcal{L}(E)}) = \Ker\big(\chi_u(u)\big) = \bigoplus_{i=1}^r \Ker\big((u - \lambda_i \Id_E)^{m_i}\big).
+    \]
+    Or, pour tout $i \in [\![1, r]\!]$, on a $E_{\lambda_i}(u) \subset \Ker\big((u - \lambda_i \Id_E)^{m_i}\big)$ et :
+    \[
+    \dim E_{\lambda_i}(u) = m_i = \dim\Ker\big((u - \lambda_i \Id_E)^{m_i}\big),
+    \]
+    donc $E_{\lambda_i}(u) = \Ker\big((u - \lambda_i \Id_E)^{m_i}\big)$. On en déduit $E = \bigoplus_{i=1}^r E_{\lambda_i}(u)$, ce qui prouve que $u$ est diagonalisable.
+\end{enumerate}
+\end{application}
+
+\section{Suite des noyaux itérés}
+
+\begin{exercise}[2][Stabilisation de la suite des noyaux itérés]
+Soit $f \in \mathcal{L}(E)$ (avec $\dim(E) = n$).
+\begin{enumerate}
+    \item Montrer que s'il existe $i \in \N$ tel que $\Ker(f^i) = \Ker(f^{i+1})$, alors pour tout $k \ge i$, $\Ker(f^i) = \Ker(f^k)$.
+    \item En déduire qu'il existe $n_0 \in \N$ tel que :
+    \[
+    \begin{cases}
+    \Ker(f^0) \subsetneq \Ker(f) \subsetneq \Ker(f^2) \subsetneq \dots \subsetneq \Ker(f^{n_0}), \\
+    \forall k \ge n_0, \quad \Ker(f^k) = \Ker(f^{n_0}).
+    \end{cases}
+    \]
+\end{enumerate}
+\end{exercise}
+
+\begin{correction}
+\begin{enumerate}
+    \item Procédons par récurrence sur $k \ge i$.
+    \begin{itemize}
+        \item \emph{Initialisation ($k = i$) :} On a déjà $\Ker(f^i) = \Ker(f^i)$.
+        \item \emph{Hérédité :} Soit $k \ge i$. Supposons $\Ker(f^i) = \Ker(f^k)$ et montrons que $\Ker(f^i) = \Ker(f^{k+1})$.
+        On a déjà :
+        \[
+        \Ker(f^i) = \Ker(f^k) \subset \Ker(f^{k+1}). \tag{1}
+        \]
+        Montrons l'inclusion réciproque $\Ker(f^{k+1}) \subset \Ker(f^i)$. Soit $x \in \Ker(f^{k+1})$, c'est-à-dire $f^{k+1}(x) = 0_E$. Alors $f^k\big(f(x)\big) = 0_E$, donc $f(x) \in \Ker(f^k)$. Par hypothèse de récurrence, $\Ker(f^k) = \Ker(f^i)$, donc $f(x) \in \Ker(f^i)$, ce qui entraîne $x \in \Ker(f^{i+1})$. Or par hypothèse $\Ker(f^{i+1}) = \Ker(f^i)$, donc $x \in \Ker(f^i)$, d'où :
+        \[
+        \Ker(f^{k+1}) \subset \Ker(f^i). \tag{2}
+        \]
+        De $(1)$ et $(2)$, on déduit $\Ker(f^{k+1}) = \Ker(f^i)$.
+    \end{itemize}
+    Conclusion : $\forall k \ge i, \; \Ker(f^i) = \Ker(f^k)$.
+
+    \item Pour tout $i \in \N$, on a $\Ker(f^i) \subset \Ker(f^{i+1})$. Supposons par l'absurde que $\Ker(f^i) \subsetneq \Ker(f^{i+1})$ pour tout $i \in \N$. Alors $\dim\Ker(f^{i+1}) - \dim\Ker(f^i) \ge 1$ pour tout $i \in \N$. Comme $\Ker(f^0) = \Ker(\Id_E) = \{0_E\}$, on obtient par somme télescopique :
+    \[
+    \dim\Ker(f^{n+1}) = \sum_{i=0}^n \big(\dim\Ker(f^{i+1}) - \dim\Ker(f^i)\big) \ge \sum_{i=0}^n 1 = n + 1,
+    \]
+    ce qui est absurde car $\dim(E) = n$. Il existe donc $i \in \N$ tel que $\Ker(f^i) = \Ker(f^{i+1})$.
+    Posons :
+    \[
+    n_0 = \min\big\{i \in \N \mid \Ker(f^i) = \Ker(f^{i+1})\big\}.
+    \]
+    Par minimalité de $n_0$, on a $\Ker(f^0) \subsetneq \Ker(f) \subsetneq \Ker(f^2) \subsetneq \dots \subsetneq \Ker(f^{n_0})$, et comme $\Ker(f^{n_0}) = \Ker(f^{n_0+1})$, la question 1 entraîne $\Ker(f^k) = \Ker(f^{n_0})$ pour tout $k \ge n_0$.
+\end{enumerate}
+\end{correction}
+
+\begin{remark}[Lien entre $n_0$ et le polynôme minimal $\pi_f$]
+L'entier $n_0$ est exactement la multiplicité $\alpha_0$ de $0$ dans le polynôme minimal $\pi_f$.
+En effet, écrivons $\pi_f(X) = X^{\alpha_0} \psi(X)$ avec $\psi(0) \ne 0$. Par le TDN (comme $X^{\alpha_0} \wedge \psi(X) = 1$) :
+\[
+E = \Ker(0_{\mathcal{L}(E)}) = \Ker\big(\pi_f(f)\big) = \Ker(f^{\alpha_0}) \oplus \Ker\big(\psi(f)\big).
+\]
+\begin{itemize}
+    \item \textbf{Si $\alpha_0 = 0$ :} $0$ n'est pas racine de $\pi_f$, c'est-à-dire $0 \notin \Sp(f)$. Dans ce cas, $f$ est inversible, donc $f^i$ est inversible pour tout $i \in \N$, d'où $\Ker(f^i) = \Ker(f^{i+1}) = \{0_E\}$ pour tout $i \in \N$. La suite stationne dès le départ ($n_0 = 0 = \alpha_0$).
+    \item \textbf{Si $\alpha_0 > 0$ :} Montrons que $\Ker(f^{\alpha_0 - 1}) \subsetneq \Ker(f^{\alpha_0}) = \Ker(f^{\alpha_0 + 1})$.
+    \begin{itemize}
+        \item Supposons par l'absurde que $\Ker(f^{\alpha_0 - 1}) = \Ker(f^{\alpha_0})$. On a alors :
+        \[
+        E = \Ker(f^{\alpha_0}) \oplus \Ker\big(\psi(f)\big) = \Ker(f^{\alpha_0 - 1}) \oplus \Ker\big(\psi(f)\big) = \Ker\big((X^{\alpha_0 - 1}\psi)(f)\big),
+        \]
+        d'où $(X^{\alpha_0 - 1}\psi)(f) = 0_{\mathcal{L}(E)}$. On en déduit $\pi_f \mid X^{\alpha_0 - 1}\psi$, soit $X^{\alpha_0}\psi \mid X^{\alpha_0 - 1}\psi$, donc $X \mid 1$, ce qui est absurde. Ainsi $\Ker(f^{\alpha_0 - 1}) \subsetneq \Ker(f^{\alpha_0})$.
+        \item D'autre part, $\pi_f \mid X^{\alpha_0 + 1}\psi$, donc $f^{\alpha_0 + 1} \circ \psi(f) = 0_{\mathcal{L}(E)}$. Le TDN donne alors $E = \Ker(f^{\alpha_0 + 1}) \oplus \Ker\big(\psi(f)\big)$. En comparant avec $E = \Ker(f^{\alpha_0}) \oplus \Ker\big(\psi(f)\big)$, on obtient $\dim\Ker(f^{\alpha_0}) = \dim\Ker(f^{\alpha_0 + 1})$. Comme $\Ker(f^{\alpha_0}) \subset \Ker(f^{\alpha_0 + 1})$, on en conclut que $\Ker(f^{\alpha_0}) = \Ker(f^{\alpha_0 + 1})$.
+    \end{itemize}
+\end{itemize}
+Ainsi, dans tous les cas, $n_0 = \alpha_0$.
+\end{remark}
+
+\begin{remark}[Application aux sous-espaces caractéristiques]
+Plus généralement, si $u \in \mathcal{L}(E)$ est trigonalisable de polynôme minimal $\pi_u(X) = \prod_{i=1}^r (X - \lambda_i)^{\alpha_i}$ et de polynôme caractéristique $\chi_u(X) = \prod_{i=1}^r (\lambda_i - X)^{m_i}$ (avec $1 \le \alpha_i \le m_i$), alors pour chaque $i \in [\![1, r]\!]$, la suite $N_k = \Ker\big((u - \lambda_i \Id_E)^k\big)$ vérifie :
+\[
+N_0 \subsetneq N_1 \subsetneq N_2 \subsetneq \dots \subsetneq N_{\alpha_i} = N_k \quad \forall k \ge \alpha_i.
+\]
+Or $\alpha_i \le m_i$, donc en particulier :
+\[
+N_{\alpha_i} = N_{m_i}, \quad \text{c'est-à-dire} \quad \Ker\big((u - \lambda_i \Id_E)^{\alpha_i}\big) = \Ker\big((u - \lambda_i \Id_E)^{m_i}\big).
+\]
+\end{remark}
+
+\section{La décomposition de Dunford}
+
+\begin{theorem}[Décomposition de Dunford]
+Soit $u \in \mathcal{L}(E)$ un endomorphisme \textbf{trigonalisable}. Alors il existe un unique couple $(f, g) \in \mathcal{L}(E)^2$ tel que :
+\begin{enumerate}
+    \item $f$ est diagonalisable et $g$ est nilpotent ;
+    \item $f \circ g = g \circ f$ ;
+    \item $u = f + g$.
+\end{enumerate}
+Cette décomposition s'appelle la \textbf{décomposition de Dunford} de $u$.
+\end{theorem}
+
+\begin{proposition}[Projecteurs sur les sous-espaces caractéristiques]
+Soit $u \in \mathcal{L}(E)$ trigonalisable tel que $\chi_u(X) = \prod_{i=1}^r (\lambda_i - X)^{m_i}$ (les $\lambda_i$ étant deux à deux distincts), et posons $E_i = \Ker\big((u - \lambda_i \Id_E)^{m_i}\big)$ pour tout $i \in [\![1, r]\!]$. Alors :
+\begin{enumerate}
+    \item $E = \bigoplus_{i=1}^r E_i$ ;
+    \item Les projecteurs $(p_i)_{1 \le i \le r}$ associés à cette somme directe sont des polynômes en $u$ : $\forall i \in [\![1, r]\!], \; p_i \in \Kset[u]$ ;
+    \item Les endomorphismes $f = \sum_{i=1}^r \lambda_i p_i$ et $g = u - \sum_{i=1}^r \lambda_i p_i$ appartiennent à $\Kset[u]$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+\begin{enumerate}
+    \item Par le théorème de Cayley-Hamilton, $\chi_u(u) = 0_{\mathcal{L}(E)}$, et les polynômes $(X - \lambda_i)^{m_i}$ ($1 \le i \le r$) sont deux à deux premiers entre eux. D'après le TDN, on a $E = \bigoplus_{i=1}^r E_i$ avec $E_i = \Ker\big((u - \lambda_i \Id_E)^{m_i}\big)$.
+    \item Pour tout $i \in [\![1, r]\!]$, posons :
+    \[
+    A_i(X) = \frac{\chi_u(X)}{(\lambda_i - X)^{m_i}} = \prod_{\substack{j=1 \\ j \ne i}}^r (\lambda_j - X)^{m_j}.
+    \]
+    On a $\mathrm{pgcd}(A_1, \dots, A_r) = 1$, donc d'après l'identité de Bézout, il existe $\psi_1, \dots, \psi_r \in \Kset[X]$ tels que :
+    \[
+    1 = \sum_{i=1}^r \psi_i(X) A_i(X).
+    \]
+    En évaluant en $u$, on obtient $\Id_E = \sum_{i=1}^r (A_i \psi_i)(u)$, d'où pour tout $x \in E$ :
+    \[
+    x = \sum_{i=1}^r x_i \quad \avec x_i = (A_i \psi_i)(u)(x).
+    \]
+    Or, pour tout $i \in [\![1, r]\!]$ :
+    \[
+    (\lambda_i \Id_E - u)^{m_i}(x_i) = \big((\lambda_i - X)^{m_i} A_i \psi_i\big)(u)(x) = (\chi_u \psi_i)(u)(x) = 0_E,
+    \]
+    donc $x_i \in \Ker\big((\lambda_i \Id_E - u)^{m_i}\big) = \Ker\big((u - \lambda_i \Id_E)^{m_i}\big) = E_i$.
+    Comme $E = \bigoplus_{i=1}^r E_i$ et $x = \sum_{i=1}^r x_i$ avec $x_i \in E_i$, on a par définition des projecteurs associés à cette somme directe :
+    \[
+    \forall x \in E, \quad p_i(x) = x_i = (A_i \psi_i)(u)(x),
+    \]
+    d'où $p_i = (A_i \psi_i)(u) \in \Kset[u]$.
+    \item Il découle immédiatement du point précédent que $f = \sum_{i=1}^r \lambda_i p_i \in \Kset[u]$ et $g = u - f \in \Kset[u]$.
+\end{enumerate}
+\end{proof}
+
+\begin{proof}[Démonstration du théorème de Dunford]
+\textbf{Existence :}
+On a $E = \bigoplus_{i=1}^r E_i$ avec $E_i = \Ker\big((u - \lambda_i \Id_E)^{m_i}\big)$. Posons :
+\[
+f = \sum_{j=1}^r \lambda_j p_j \quad \et \quad g = u - f.
+\]
+\begin{itemize}
+    \item \emph{Diagonalisabilité de $f$ :} Pour tout $x \in E_i$, on a $p_i(x) = x$ et $p_j(x) = 0_E$ pour tout $j \ne i$, donc $f(x) = \lambda_i x$, soit $\left.f\right|_{E_i} = \lambda_i \Id_{E_i}$. Si $\eps$ est une base de $E$ adaptée à la somme directe $E = \bigoplus_{i=1}^r E_i$, alors :
+    \[
+    \Mat_\eps(f) =
+    \begin{pmatrix}
+    \lambda_1 I_{m_1} & & (0) \\
+    & \ddots & \\
+    (0) & & \lambda_r I_{m_r}
+    \end{pmatrix},
+    \]
+    donc $f$ est diagonalisable.
+    \item \emph{Nilpotence de $g$ :} Pour tout $i \in [\![1, r]\!]$ et tout $x \in E_i$, on a $(u - \lambda_i \Id_E)^{m_i}(x) = 0_E$. Or :
+    \[
+    \left.g\right|_{E_i} = \left.u\right|_{E_i} - \left.f\right|_{E_i} = \left.u\right|_{E_i} - \lambda_i \Id_{E_i} = \left.(u - \lambda_i \Id_E)\right|_{E_i},
+    \]
+    donc $(\left.g\right|_{E_i})^{m_i} = \left.(u - \lambda_i \Id_E)^{m_i}\right|_{E_i} = 0_{\mathcal{L}(E_i)}$. En posant $m = \max_{1 \le i \le r} m_i$, on obtient $(\left.g\right|_{E_i})^m = 0_{\mathcal{L}(E_i)}$ pour tout $i \in [\![1, r]\!]$. Comme $E = \bigoplus_{i=1}^r E_i$, il vient $g^m = 0_{\mathcal{L}(E)}$, donc $g$ est nilpotent.
+    \item \emph{Commutation :} D'après la proposition précédente, $p_i \in \Kset[u]$ pour tout $i$, donc $f = \sum_{i=1}^r \lambda_i p_i \in \Kset[u]$ et $g = u - f \in \Kset[u]$. Comme l'algèbre $\Kset[u]$ est commutative, on a $f \circ g = g \circ f$.
+\end{itemize}
+Ainsi, $(f, g)$ vérifie bien toutes les conditions de la décomposition de Dunford de $u$.
+
+\medskip
+\textbf{Unicité :}
+Soit $(f', g')$ une autre décomposition de Dunford de $u$ : $u = f' + g'$, $f' \circ g' = g' \circ f'$, $f'$ diagonalisable et $g'$ nilpotent.
+\begin{itemize}
+    \item Comme $f'$ commute avec $g'$ et avec $f'$, $f'$ commute avec $f' + g' = u$, donc $f'$ commute avec tout polynôme en $u$. Or $f \in \Kset[u]$, donc $f'$ commute avec $f$.
+    Comme $f$ et $f'$ sont diagonalisables et commutent, ils possèdent une base commune de diagonalisation $\eps$ : $\Mat_\eps(f) = D$ et $\Mat_\eps(f') = D'$ sont diagonales. Ainsi $\Mat_\eps(f - f') = D - D'$ est diagonale, donc $f - f'$ est diagonalisable.
+    \item De même, $g'$ commute avec $f'$ et avec $g'$, donc $g'$ commute avec $f' + g' = u$, et par suite avec tout polynôme en $u$. Or $g = u - f \in \Kset[u]$, donc $g'$ commute avec $g$.
+    \item Comme $g$ et $g'$ sont nilpotents et $\dim(E) = n$, on a $g^n = (g')^n = 0_{\mathcal{L}(E)}$. Puisque $g$ et $g'$ commutent, la formule du binôme donne :
+    \[
+    (g' - g)^{2n} = \sum_{k=0}^{2n} \binom{2n}{k} (g')^{2n-k} (-g)^k = \sum_{k=0}^{2n} (-1)^k \binom{2n}{k} g^k \circ (g')^{n + (n - k)}.
+    \]
+    Soit $k \in [\![0, 2n]\!]$ :
+    \begin{itemize}
+        \item si $k \ge n$, alors $g^k = 0_{\mathcal{L}(E)}$, donc $g^k \circ (g')^{2n-k} = 0_{\mathcal{L}(E)}$ ;
+        \item si $k < n$, alors $n - k > 0$, donc $(g')^{n + (n - k)} = 0_{\mathcal{L}(E)}$, d'où $g^k \circ (g')^{2n-k} = 0_{\mathcal{L}(E)}$.
+    \end{itemize}
+    Ainsi $(g' - g)^{2n} = 0_{\mathcal{L}(E)}$, donc $g' - g$ est nilpotent.
+    \item Or $u = f + g = f' + g' \implies f - f' = g' - g$. Cet endomorphisme est donc à la fois diagonalisable et nilpotent, par conséquent il est nul : $f - f' = g' - g = 0_{\mathcal{L}(E)}$. On conclut que $f' = f$ et $g' = g$, d'où l'unicité.
+\end{itemize}
+\end{proof}
+
+\section{Méthode de calcul de $(f, g)$ et exemples}
+
+\begin{methodbox}[Calcul pratique de la décomposition de Dunford par décomposition en éléments simples]
+Soit $u \in \mathcal{L}(E)$ trigonalisable de polynôme caractéristique $\chi_u(X) = \prod_{i=1}^r (\lambda_i - X)^{m_i}$.
+\begin{enumerate}
+    \item On pose $A_i(X) = \prod_{\substack{k=1 \\ k \ne i}}^r (\lambda_k - X)^{m_k} = \dfrac{\chi_u(X)}{(\lambda_i - X)^{m_i}}$, de sorte que $\mathrm{pgcd}(A_1, \dots, A_r) = 1$.
+    \item On cherche des coefficients de Bézout $\psi_1, \dots, \psi_r \in \Kset[X]$ tels que $\sum_{i=1}^r \psi_i A_i = 1$. Pour les calculer, on utilise la \textbf{décomposition en éléments simples} de $\dfrac{1}{\chi_u(X)}$ :
+    \[
+    \sum_{i=1}^r \psi_i A_i = 1 \iff \sum_{i=1}^r \psi_i \frac{\chi_u}{(\lambda_i - X)^{m_i}} = 1 \iff \frac{1}{\chi_u(X)} = \sum_{i=1}^r \frac{\psi_i(X)}{(\lambda_i - X)^{m_i}}.
+    \]
+    En décomposant $\dfrac{1}{\chi_u(X)}$ en éléments simples puis en regroupant les termes associés à chaque valeur propre $\lambda_i$ :
+    \[
+    \frac{1}{\chi_u(X)} = \sum_{i=1}^r \left( \frac{a_{1,i}}{\lambda_i - X} + \frac{a_{2,i}}{(\lambda_i - X)^2} + \dots + \frac{a_{m_i, i}}{(\lambda_i - X)^{m_i}} \right) = \sum_{i=1}^r \frac{\psi_i(X)}{(\lambda_i - X)^{m_i}},
+    \]
+    on obtient directement les polynômes $\psi_i$.
+    \item On calcule alors $p_i = (A_i \psi_i)(u)$, puis :
+    \[
+    f = \sum_{i=1}^r \lambda_i p_i \quad \et \quad g = u - f.
+    \]
+\end{enumerate}
+\end{methodbox}
+
+\begin{example}[Cas usuels et calcul explicite en dimension $3$]
+\begin{enumerate}
+    \item \textbf{Si $u$ est diagonalisable :} On a $u = u + 0$ avec $u$ diagonalisable, $0$ nilpotent et $0 \circ u = u \circ 0 = 0$, donc par unicité $f = u$ et $g = 0$.
+    \item \textbf{Si $u$ est nilpotent :} De même, $f = 0$ et $g = u$.
+    \item \textbf{Si $\chi_u(X) = (\lambda - X)^n$ :} Par le théorème de Cayley-Hamilton, $(u - \lambda \Id_E)^n = 0_{\mathcal{L}(E)}$, donc $g = u - \lambda \Id_E$ est nilpotent et $f = \lambda \Id_E$ est diagonalisable. Comme $f \circ g = g \circ f$ et $f + g = u$, la décomposition de Dunford de $u$ est $f = \lambda \Id_E$ et $g = u - \lambda \Id_E$.
+    \item \textbf{Cas $E = \R^3$ avec $\chi_u(X) = (1 - X)(2 - X)^2$ :}
+    \begin{itemize}
+        \item Si $\dim E_2(u) = 2$, alors $u$ est diagonalisable, donc $(f, g) = (u, 0)$.
+        \item Si $\dim E_2(u) = 1$, alors $u$ n'est pas diagonalisable. Effectuons la décomposition en éléments simples de $\dfrac{1}{\chi_u(X)}$ :
+        \[
+        \frac{1}{\chi_u(X)} = \frac{1}{(1 - X)(2 - X)^2} = \frac{a}{1 - X} + \frac{b}{2 - X} + \frac{c}{(2 - X)^2}.
+        \]
+        \begin{itemize}
+            \item On a $\dfrac{1 - X}{\chi_u(X)} = \dfrac{1}{(2 - X)^2} = a + b\dfrac{1 - X}{2 - X} + c\dfrac{1 - X}{(2 - X)^2}$. Pour $X \to 1$, il vient $a = \dfrac{1}{(2 - 1)^2} = 1$.
+            \item On a $\dfrac{(2 - X)^2}{\chi_u(X)} = \dfrac{(2 - X)^2}{1 - X} a + b(2 - X) + c$. Pour $X \to 2$, il vient $c = \dfrac{1}{1 - 2} = -1$.
+            \item Pour $X = 0$, on obtient $\dfrac{1}{4} = 1 + \dfrac{b}{2} - \dfrac{1}{4}$, d'où $b = -1$.
+        \end{itemize}
+        On en déduit :
+        \[
+        \frac{1}{\chi_u(X)} = \frac{1}{1 - X} - \frac{1}{2 - X} - \frac{1}{(2 - X)^2} = \frac{1}{1 - X} + \frac{-2 + X - 1}{(2 - X)^2} = \frac{1}{1 - X} + \frac{X - 3}{(2 - X)^2}.
+        \]
+        En posant $Q_1(X) = 1$ et $Q_2(X) = X - 3$, avec $A_1(X) = \dfrac{\chi_u(X)}{1 - X} = (2 - X)^2$ et $A_2(X) = \dfrac{\chi_u(X)}{(2 - X)^2} = 1 - X$, les projecteurs spectraux valent :
+        \[
+        p_1 = (Q_1 A_1)(u) = (2\Id_E - u)^2 \quad \et \quad p_2 = (Q_2 A_2)(u) = (u - 3\Id_E)(\Id_E - u).
+        \]
+        Par conséquent :
+        \begin{align*}
+        f &= \lambda_1 p_1 + \lambda_2 p_2 = (2\Id_E - u)^2 + 2(u - 3\Id_E)(\Id_E - u) = -u^2 + 4u - 2\Id_E, \\
+        g &= u - f = u^2 - 3u + 2\Id_E.
+        \end{align*}
+    \end{itemize}
+\end{enumerate}
+\end{example}
+
+\begin{remark}[Formule générale lorsque $\chi_u(X) = (\lambda_1 - X)(\lambda_2 - X)^2$]
+En général, si $\chi_u(X) = (\lambda_1 - X)(\lambda_2 - X)^2$ avec $\lambda_1 \ne \lambda_2$ (et $\dim E_{\lambda_2}(u) = 1$), il est plus rapide de ne calculer que $p_1$ et d'utiliser $p_2 = \Id_E - p_1$.
+La décomposition en éléments simples
+\[
+\frac{1}{(\lambda_1 - X)(\lambda_2 - X)^2} = \frac{a}{\lambda_1 - X} + \frac{b}{\lambda_2 - X} + \frac{c}{(\lambda_2 - X)^2} = \frac{\psi_1(X)}{\lambda_1 - X} + \frac{\psi_2(X)}{(\lambda_2 - X)^2}
+\]
+donne immédiatement $\psi_1 = a = \dfrac{1}{(\lambda_2 - \lambda_1)^2}$, donc $\psi_1 A_1 = a(\lambda_2 - X)^2$, d'où :
+\[
+p_1 = \left(\frac{\lambda_2 \Id_E - u}{\lambda_1 - \lambda_2}\right)^2.
+\]
+On en déduit :
+\[
+f = \lambda_1 p_1 + \lambda_2 (\Id_E - p_1) = \lambda_2 \Id_E + (\lambda_1 - \lambda_2) p_1 = \lambda_2 \Id_E + \frac{(\lambda_2 \Id_E - u)^2}{\lambda_1 - \lambda_2}.
+\]
+Pour $\lambda_1 = 1$ et $\lambda_2 = 2$, on retrouve aussitôt :
+\[
+f = 2\Id_E + \frac{(2\Id_E - u)^2}{1 - 2} = 2\Id_E - (u - 2\Id_E)^2 = -u^2 + 4u - 2\Id_E \quad \et \quad g = u - f = u^2 - 3u + 2\Id_E.
+\]
+\end{remark}
+
+\section{Exercice d'application : réduction d'une matrice $3 \times 3$}
+
+\begin{exercise}[2][Réduction vers une forme de Jordan en dimension $3$]
+Soit $u \in \mathcal{L}(\R^3)$ dont la matrice dans la base canonique $e$ est :
+\[
+\Mat_e(u) =
+\begin{pmatrix}
+2 & 1 & 1 \\
+1 & 2 & 1 \\
+-2 & 1 & 1
+\end{pmatrix}.
+\]
+Trouver une base $\eps$ de $\R^3$ telle que :
+\[
+\Mat_\eps(u) =
+\begin{pmatrix}
+1 & 0 & 0 \\
+0 & 2 & 1 \\
+0 & 0 & 2
+\end{pmatrix}.
+\]
+\end{exercise}
+
+\begin{correction}
+\begin{enumerate}
+    \item \textbf{Calcul du polynôme caractéristique :} En effectuant $C_3 \leftarrow C_3 - C_2$, puis en développant par rapport à la première ligne :
+    \begin{align*}
+    \chi_u(X) &=
+    \begin{vmatrix}
+    2 - X & 1 & 1 \\
+    1 & 2 - X & 1 \\
+    -2 & 1 & 1 - X
+    \end{vmatrix}
+    =
+    \begin{vmatrix}
+    2 - X & 1 & 0 \\
+    1 & 2 - X & X - 1 \\
+    -2 & 1 & -X
+    \end{vmatrix} \\
+    &= (2 - X)\big((X - 2)X + 1 - X\big) - \big(-X + 2(X - 1)\big) \\
+    &= (2 - X)(X^2 - 3X + 1) - (X - 2) \\
+    &= (2 - X)(X^2 - 3X + 2) = (2 - X)^2 (1 - X).
+    \end{align*}
+
+    \item \textbf{Calcul de $E_1(u)$ :}
+    \[
+    \begin{pmatrix}
+    1 & 1 & 1 \\
+    1 & 1 & 1 \\
+    -2 & 1 & 0
+    \end{pmatrix}
+    \begin{pmatrix} x \\ y \\ z \end{pmatrix} =
+    \begin{pmatrix} 0 \\ 0 \\ 0 \end{pmatrix}
+    \iff
+    \begin{cases}
+    x + y + z = 0 \\
+    -2x + y = 0
+    \end{cases}
+    \iff
+    \begin{cases}
+    y = 2x \\
+    z = -3x
+    \end{cases}.
+    \]
+    Ainsi, $\eps_1 = (1, 2, -3)$ est une base de $E_1(u)$.
+
+    \item \textbf{Calcul de $E_2(u)$ :}
+    \[
+    \begin{pmatrix}
+    0 & 1 & 1 \\
+    1 & 0 & 1 \\
+    -2 & 1 & -1
+    \end{pmatrix}
+    \begin{pmatrix} x \\ y \\ z \end{pmatrix} =
+    \begin{pmatrix} 0 \\ 0 \\ 0 \end{pmatrix}
+    \iff
+    \begin{cases}
+    y = -z \\
+    x = -z
+    \end{cases}.
+    \]
+    Ainsi, $\eps_2 = (1, 1, -1)$ est une base de $E_2(u)$ (et $u$ n'est pas diagonalisable car $\dim E_2(u) = 1 < 2$).
+
+    \item \textbf{Recherche d'un troisième vecteur $\eps_3$ :} On cherche $\eps_3 = (x, y, z)$ tel que $u(\eps_3) = \eps_2 + 2\eps_3$, c'est-à-dire $(u - 2\Id_{\R^3})(\eps_3) = \eps_2$ :
+    \[
+    \begin{pmatrix}
+    0 & 1 & 1 \\
+    1 & 0 & 1 \\
+    -2 & 1 & -1
+    \end{pmatrix}
+    \begin{pmatrix} x \\ y \\ z \end{pmatrix} =
+    \begin{pmatrix} 1 \\ 1 \\ -1 \end{pmatrix}
+    \iff
+    \begin{cases}
+    y + z = 1 \\
+    x + z = 1 \\
+    -2x + y - z = -1
+    \end{cases}
+    \iff
+    \begin{cases}
+    y = 1 - z \\
+    x = 1 - z \\
+    2z - 2 + 1 - z - z = -1 \quad (\text{vrai})
+    \end{cases}.
+    \]
+    On a donc $x = 1 - z$ et $y = 1 - z$ avec $z \in \R$. En choisissant $z = 1$, le vecteur $\eps_3 = (0, 0, 1)$ convient.
+
+    \item \textbf{Vérification et conclusion :} On vérifie que $\eps = (\eps_1, \eps_2, \eps_3)$ est bien une base de $\R^3$ :
+    \[
+    \det(\eps) =
+    \begin{vmatrix}
+    1 & 1 & 0 \\
+    2 & 1 & 0 \\
+    -3 & -1 & 1
+    \end{vmatrix}
+    = -1 \ne 0.
+    \]
+    Ainsi $\eps$ est une base de $\R^3$, et l'on obtient bien :
+    \[
+    \Mat_\eps(u) =
+    \begin{pmatrix}
+    1 & 0 & 0 \\
+    0 & 2 & 1 \\
+    0 & 0 & 2
+    \end{pmatrix}.
+    \]
+\end{enumerate}
+\end{correction}
+
 
 \end{document}
