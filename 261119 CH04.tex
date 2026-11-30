@@ -373,14 +373,322 @@ Dans tout ce chapitre, $\Kset$ désigne le corps $\R$ ou $\C$, et $E$ désigne u
     Pour $l = 0$, on a bien $||u_n|| \to 0$ si et seulement si $u_n \to 0$.
 \end{remark}
 
-\begin{proposition}
+\begin{theorem}[Bolzano-Weierstrass ``vectoriel'' en dimension finie]
     $E$ est un $\Kset$-espace vectoriel normé de dimension finie $n \in \N^*$. Soit $e= (e_1, \dots, e_n)$ une base de $E$. On munit $E$ de la norme infinie $||~||_\infty$ définie par :
     $$\forall x = \sum_{k=1}^n x_k e_k, \quad ||x||_\infty = \max_{1 \le k \le n} |x_k|.$$
     Alors, toute suite bornée $(u_n)_{n \in \N}$ de $E$ admet une sous-suite convergente.
-\end{proposition}
+\end{theorem}
 
 \begin{remark}
     Le théorème de Bolzano-Weierstrass n'est pas toujours vrai dans un espace vectoriel normé de dimension infinie. Par exemple, dans l'espace vectoriel normé $(\R[X], ||~||_\infty)$ où cette norme infinie est associée à la base canonique, la suite $(X^n)_{n \in \N}$ est bornée mais n'admet pas de sous-suite convergente.
 \end{remark}
+% 3011026
+\begin{proof}
+    On procède par récurrence sur la dimension $n$ de $E$.
+    \begin{itemize}
+        \item Dans le cas où $n=1$ :
+        \begin{itemize}
+            \item L'espace vectoriel $E$ est de dimension 1, donc $E = \Kset e_1$ pour un certain $e_1 \in E\setminus\{0_E\}$.
+            \item On peut donc écrire $u_n = x_n e_1$ avec $x_n \in \Kset$.
+            \item La suite $(u_n)_{n \in \N}$ est bornée, donc la suite $(x_n)_{n \in \N}$ est bornée dans $\Kset$, car
+            $$||u_n||_\infty = ||x_n e_1||_\infty = |x_n|$$
+            (on admet que $||e_1||_\infty = 1$).
+            \item Par le théorème de Bolzano-Weierstrass dans les scalaires $\Kset$, on peut extraire de $(x_n)_{n \in \N}$ une sous-suite convergente $(x_{\varphi(n)})_{n \in \N}$.
+            $$x_{\varphi(n)} \longrightarrow_{n \to +\infty} l \in \Kset$$
+            \item On a donc $||U_{\varphi(n)} - l e_1||_\infty = ||x_{\varphi(n)} e_1 - l e_1||_\infty = |x_{\varphi(n)} - l| \longrightarrow_{n \to +\infty} 0$.
+            \item Donc $u_{\varphi(n)} \longrightarrow_{n \to +\infty} l e_1$.
+        \end{itemize}
+        \item Hérédité :
+        \begin{itemize}
+            \item On suppose que le théorème est vrai pour tout espace vectoriel normé de dimension $n -1 \ge 1$.
+            \item Soit $E$ un espace vectoriel normé de dimension $n$. On peut écrire :
+            $$E = H \oplus \Kset e_n$$
+            avec $H = \Vect(e_1, \dots, e_{n-1})$.
+            \item On peut donc écrire $u_n = h_n + \lambda_n e_n$ avec $h_n \in H$ et $\lambda_n \in \Kset$.
+            \item La suite $(u_n)_{n \in \N}$ est bornée, donc la suite $(\lambda_n)_{n \in \N}$ est bornée dans $\Kset$, car
+            $$||u_n||_\infty = ||h_n + \lambda_n e_n||_\infty = \max(||h_n||_\infty, |\lambda_n|)$$
+            $$\implies ||u_n||_\infty \ge C$$
+            \item Donc $(h_n)_{n \in \N}$ est bornée dans $H$ et $(\lambda_n)_{n \in \N}$ est bornée dans $\Kset$.
+            \item En appliquant l'hypothèse de récurrence à la suite $(h_n)_{n \in \N}$ dans $H$, on peut extraire une sous-suite $(h_{\varphi(n)})_{n \in \N}$ convergente vers un certain $h \in H$.
+            \item On sait aussi que la suite $(\lambda_{\varphi(n)})_{n \in \N}$ est bornée dans $\Kset$, donc on peut extraire une sous-suite $(\lambda_{\psi \circ \varphi(n)})_{n \in \N}$ convergente vers un certain $\lambda \in \Kset$.
+            \item On a donc $u_{\psi \circ \varphi(n)} = h_{\psi \circ \varphi(n)} + \lambda_{\psi \circ \varphi(n)} e_n \longrightarrow_{n \to +\infty} h + \lambda e_n$.
+            \item Donc $u_{\psi \circ \varphi(n)}$ est une sous-suite de $(u_n)_{n \in \N}$ convergente vers $h + \lambda e_n \in E$.
+            \item On a donc montré que toute suite bornée $(u_n)_{n \in \N}$ de $E$ admet une sous-suite convergente.
+        \end{itemize}
+        \item Conclusion : Par le principe de récurrence, le théorème est vrai pour tout espace vectoriel normé de dimension finie $n \in \N^*$.
+    \end{itemize}
+\end{proof}
+
+\begin{example}
+    Soient $x_n,y_n,z_n$ des suites réelles bornées. Montrons que $\exists \varphi$ strictement croissante telle que $(x_{\varphi(n)},y_{\varphi(n)},z_{\varphi(n)})$ converge.
+
+    \textbf{En appliquant le théorème de Bolzano-Weierstrass sur les scalaires :}
+    \begin{itemize}
+        \item Comme $(x_n)_{n \in \N}$ est bornée, on peut extraire une sous-suite $(x_{\varphi_1(n)})_{n \in \N}$ convergente vers un certain $l_1 \in \R$.
+        \item Comme $(y_{\varphi_1(n)})_{n \in \N}$ est bornée, on peut extraire une sous-suite $(y_{\varphi_1 \circ \varphi_2(n)})_{n \in \N}$ convergente vers un certain $l_2 \in \R$.
+        \item Comme $(z_{\varphi_1 \circ \varphi_2(n)})_{n \in \N}$ est bornée, on peut extraire une sous-suite $(z_{\varphi_1 \circ \varphi_2 \circ \varphi_3(n)})_{n \in \N}$ convergente vers un certain $l_3 \in \R$.
+        \item On pose $\varphi = \varphi_1 \circ \varphi_2 \circ \varphi_3$. Alors $(x_{\varphi(n)},y_{\varphi(n)},z_{\varphi(n)})$ converge vers $(l_1,l_2,l_3)$.
+    \end{itemize}
+    \textbf{En appliquant le théorème de Bolzano-Weierstrass dans $\R^3$ :}
+    \begin{itemize}
+        \item Dans $\R^3$, muni de la norme infinie associée à la base canonique, la suite $(u_n)_{n \in \N}$ définie par $u_n = (x_n,y_n,z_n)$ est bornée, parce que $(x_n)_{n \in \N}$, $(y_n)_{n \in \N}$ et $(z_n)_{n \in \N}$ sont bornées.
+        \item On applique directement le théorème de Bolzano-Weierstrass dans $\R^3$ pour obtenir une sous-suite $(u_{\varphi(n)})_{n \in \N}$ convergente vers un certain $l = (l_1,l_2,l_3) \in \R^3$.
+        \item On a donc $u_{\varphi(n)} = (x_{\varphi(n)},y_{\varphi(n)},z_{\varphi(n)}) \longrightarrow_{n \to +\infty} (l_1,l_2,l_3)$.
+        \item On a $||U_{\varphi(n)} - l||_\infty = \max(|x_{\varphi(n)} - l_1|, |y_{\varphi(n)} - l_2|, |z_{\varphi(n)} - l_3|) \longrightarrow_{n \to +\infty} 0$.
+        \item Comme $|x_{\varphi(n)} - l_1| \le ||U_{\varphi(n)} - l||_\infty$, on a $x_{\varphi(n)} \longrightarrow_{n \to +\infty} l_1$. De même, $y_{\varphi(n)} \longrightarrow_{n \to +\infty} l_2$ et $z_{\varphi(n)} \longrightarrow_{n \to +\infty} l_3$.
+        \item On a donc montré que $\exists \varphi$ strictement croissante telle que $(x_{\varphi(n)},y_{\varphi(n)},z_{\varphi(n)})$ converge.
+    \end{itemize}
+\end{example}
+
+\begin{remark}
+    On peut généraliser le dernier exemple à un nombre fini de suites.
+\end{remark}
+
+\begin{proposition}[Convergence via les coordonnées]
+    Soit $E$ un espace vectoriel de dimension finie $d \in \N^*$ muni de la norme infinie associée à une base $e = (e_1, \dots, e_d)$.
+
+    Une suite $(x_n)_n$ peut s'écrire :
+    $$x_n = \sum_{k=1}^d x_{n,k} e_k$$
+
+    Posons $l = \sum_{k=1}^d l_k e_k \in E$.
+    
+    Alors $(x_n)_n$ converge vers $l$ si et seulement si $\forall k \in \{1, \dots, d\}, x_{n,k} \longrightarrow_{n \to +\infty} l_k$.
+\end{proposition}
+
+\begin{proof}
+    On a $x_n - l = \sum_{k=1}^d (x_{n,k} - l_k) e_k$. Donc :
+    $$||x_n - l||_\infty = \max_{1 \le k \le d} |x_{n,k} - l_k|$$
+    \begin{itemize}
+        \item Dans le sens $\implies$, si $x_n \to l$, alors $||x_n - l||_\infty \to 0$ quand $n \to +\infty$.
+        Donc $\forall k \in \{1, \dots, d\}, |x_{n,k} - l_k| \le ||x_n - l||_\infty \to 0$, donc $x_{n,k} \to l_k$.
+        \item Dans le sens $\impliedby$, on peut pas simplement poser $||x_n - l||_\infty = \max_{1 \le k \le d} |x_{n,k} - l_k| = |x_{n,i_n} - l_{i_n}|$ pour un certain $i_n \in \{1, \dots, d\}$, car $i_n$ ne devrait pas dépendre de $n$ pour la convergence. On fera une majoration par la somme des valeurs absolues :
+        $$||x_n - l||_\infty = \max_{1 \le k \le d} |x_{n,k} - l_k| \le \sum_{k=1}^d |x_{n,k} - l_k|$$
+        Comme $\forall k \in \{1, \dots, d\}, x_{n,k} \to l_k$, on a $|x_{n,k} - l_k| \to 0$ quand $n \to +\infty$. Donc $\sum_{k=1}^d |x_{n,k} - l_k| \to 0$ quand $n \to +\infty$. Donc $||x_n - l||_\infty \to 0$ quand $n \to +\infty$, donc $x_n \to l$.
+    \end{itemize}
+\end{proof}
+
+\begin{example}
+    Dans $E = \mathcal M_2(\R)$ muni de la norme infinie associée à la base $e = (E_{11}, E_{12}, E_{21}, E_{22})$, on considère la suite $(x_n)_{n \in \N}$ définie par :
+    $$x_n = \begin{pmatrix}
+        \frac{1}{n} & n\ln(1+\frac{1}{n}) \\
+        n\sin(\frac1n) & e^{-n}
+    \end{pmatrix}$$
+    Cette suite tend vers $l = \begin{pmatrix}
+        0 & 1 \\
+        1 & 0
+    \end{pmatrix}$.
+\end{example}
+
+\section{Équivalence des normes en dimension finie}
+
+\begin{theorem}[Toutes les normes sont équivalentes en dimension finie]
+    Soit $E$ un espace vectoriel normé de dimension finie $n \in \N^*$. Alors toutes les normes sur $E$ sont équivalentes.
+\end{theorem}
+
+\begin{proof}
+    Il suffit de démontrer que toutes les normes d'un espace vectoriel normé de dimension finie sont équivalentes à une norme fixée associée à une base fixée, et d'utiliser la transitivité. On choisira la norme infinie $||\cdot||_\infty$ associée à une base fixée $e = (e_1, \dots, e_n)$ de $E$.
+    \begin{itemize}
+        \item Majoration de $N$ par $||\cdot||_\infty$ : Soit $N$ une norme sur $E$. On a :
+        $$\forall x = \sum_{k=1}^n x_k e_k, \quad N(x) = N\left(\sum_{k=1}^n x_k e_k\right) \le \sum_{k=1}^n |x_k| N(e_k) \le \left(\sum_{k=1}^n N(e_k)\right) ||x||_\infty$$
+        Aussi, $\sum_{k=1}^n N(e_k) > 0$ car $N(e_k) > 0$ pour tout $k \in \{1, \dots, n\}$. Donc $\exists \alpha > 0$ tel que $N(x) \le \alpha ||x||_\infty$ pour tout $x \in E$.
+        Donc $\exists \alpha > 0$ tel que $N(x) \le \alpha ||x||_\infty$ pour tout $x \in E$.
+        \item Il reste à montrer qu'il existe $\beta > 0$ tel que $||x||_\infty \le \beta N(x)$ pour tout $x \in E$. On va raisonner par l'absurde. Supposons que ce n'est pas le cas. Alors :
+        $$\forall n \in \N^*, \exists x_n \in E, ||x_n||_\infty > n N(x_n)$$
+        \begin{itemize}
+            \item Cela implique que $N(\frac{x_n}{||x_n||_\infty}) < \frac{1}{n}$. On pose $y_n = \frac{x_n}{||x_n||_\infty}$. Alors $||y_n||_\infty = 1$ et $N(y_n) < \frac{1}{n}$.
+            \item La suite $(y_n)_{n \in \N}$ est bornée pour la norme $||\cdot||_\infty$ car $||y_n||_\infty = 1$ pour tout $n \in \N$. Par le théorème de Bolzano-Weierstrass, on peut extraire une sous-suite $(y_{\varphi(n)})_{n \in \N}$ convergente vers un certain $y \in E$.
+            \item Or on sait que $N(y_{\varphi(n)}) < \frac{1}{\varphi(n)} \to 0$ quand $n \to +\infty$. Donc $N(y) = 0$, ce qui implique que $y = 0$ car $N$ est une norme.
+            \item Mais on a $||y||_\infty = \lim_{n \to +\infty} ||y_{\varphi(n)}||_\infty = 1$, ce qui contredit le fait que $y = 0$. Notre hypothèse par l'absurde est donc fausse. Il existe donc $\beta > 0$ tel que $||x||_\infty \le \beta N(x)$ pour tout $x \in E$.
+        \end{itemize}
+        \item On en déduit que $N$ et $||\cdot||_\infty$ sont équivalentes, donc toutes les normes sur $E$ sont équivalentes par transitivité.
+    \end{itemize}
+\end{proof}
+
+\begin{consequence}
+    Si $E$ est un espace vectoriel normé de dimension finie, alors toute suite convergente pour une norme est convergente pour toute autre norme, et les limites sont les mêmes.
+\end{consequence}
+
+\begin{exercise}
+    Soit $E = \R_3[X]$. Montrer qu'il existe $c > 0$ tel que pour tout $P \in E$, on ait :
+    $$\max_{x \in [0,1]} |P(x)| \le c \int_0^1 |P(t)| dt$$
+\end{exercise}
+
+\begin{correction}
+    Soit $N_1(P) = \int_0^1 |P(t)| dt$ et $N_\infty(P) = \max_{x \in [0,1]} |P(x)|$. Ce sont deux normes sur $E$. Comme $\dim E = 4$, les normes $N_1$ et $N_\infty$ sont équivalentes. Donc il existe $\alpha, \beta > 0$ tels que :
+    $$\forall P \in E, \beta N_1(P) \le N_\infty(P) \le \alpha N_1(P)$$
+    Donc on peut prendre $c = \alpha$.
+\end{correction}
+
+\begin{remark}
+    Le résultat de l'exercice précédent est faux pour $E = \R[X]$. On peut supposer par l'absurde qu'il existe $c > 0$ tel que pour tout $P \in \R[X]$, on ait :
+    $$\max_{x \in [0,1]} |P(x)| \le c \int_0^1 |P(t)| dt$$
+    Alors en particulier pour $X^n$, on aurait :
+    $$\max_{x \in [0,1]} |X^n| = 1 \le c \int_0^1 |X^n| dt = \frac{c}{n+1}$$
+    Ce qui est absurde lorsque $n \to +\infty$.
+\end{remark}
+
+\chapter{Suites de Cauchy}
+
+\begin{definition}[Suite de Cauchy]
+    Soit $(E,||~||)$ un espace vectoriel normé. Une suite $(u_n)_{n \in \N}$ de $E$ est dite suite de Cauchy si :
+    $$\forall \varepsilon > 0, \exists N \in \N, \forall n,m \ge N, ||u_n - u_m|| < \varepsilon$$
+    c'est-à-dire que :
+    $$\lim_{n,m \to +\infty} ||u_n - u_m|| = 0$$
+\end{definition}
+
+\begin{proposition}
+    Toute suite convergente est une suite de Cauchy.
+\end{proposition}
+
+\begin{proof}
+    Pour $(u_n)_n$ convergente vers $l \in E$, on a :
+    $$u_n - u_m \longrightarrow_{n,m \to +\infty} l - l = 0$$
+\end{proof}
+
+\begin{remark}
+    La réciproque n'est pas toujours vraie. Par exemple, dans $(\R[X], ||~||_\infty)$, la suite $(\frac{X^n}{2^n})_{n \in \N}$ est une suite de Cauchy mais ne converge pas.
+\end{remark}
+
+\begin{example}
+    
+\end{example}
+\todo
+
+\begin{definition}[Espace vectoriel normé complet]
+    Soit $(E,||~||)$ un espace vectoriel normé. On dit que $E$ est complet si toute suite de Cauchy de $E$ converge dans $E$.
+
+    On l'appelle aussi espace de Banach.
+\end{definition}
+
+\begin{definition}[Espace de Hilbert]
+    Si $(E,||~||)$ est un espace vectoriel normé complet et que la norme $||~||$ est associée à un produit scalaire, qu'on peut aussi noter par $||~||_2$, alors on dit que $(E,||~||)$ est un espace de Hilbert.
+\end{definition}
+
+Nous allons montrer que tout espace de dimension finie est un espace de Banach.
+
+\begin{proposition}[Toute suite de Cauchy est bornée]
+    Soit $(E,||~||)$ un espace vectoriel normé. Toute suite de Cauchy $(u_n)_{n \in \N}$ de $E$ est bornée.
+\end{proposition}
+
+\begin{proof}
+    Soit $(u_n)_{n \in \N}$ une suite de Cauchy de $E$. Alors :
+    $$\forall \varepsilon > 0, \exists N \in \N, \forall n,m \ge N, ||u_n - u_m|| < \varepsilon$$
+    En particulier, pour $\varepsilon = 1$, il existe $N \in \N$ tel que $\forall n,m \ge N, ||u_n - u_m|| < 1$. Donc :
+    $$\forall n \ge N, ||u_n - u_N|| < 1$$
+    Donc :
+    $$||u_n|| = ||(u_n - u_N) + u_N|| \le ||u_n - u_N|| + ||u_N|| < 1 + ||u_N||$$
+    Donc la suite $(u_n)_{n \in \N}$ est bornée par $\max(||u_0||, ||u_1||, \dots, ||u_{N-1}||, 1 + ||u_N||)$.
+\end{proof}
+
+% RECOP 30112026
+
+\begin{example}
+    Soit $u_n = \sum_{k=0}^n\frac{\sin(\sqrt{k})}{2^k}$. Montrons que $(u_n)_{n \in \N}$ est convergente. On a :
+    \begin{align*}
+        |u_n - u_m| &= \left|\sum_{k=m+1}^n \frac{\sin(\sqrt{k})}{2^k}\right| \\
+        &\le \sum_{k=m+1}^n \frac{|\sin(\sqrt{k})|}{2^k} \\
+        &\le \sum_{k=m+1}^n \frac{1}{2^k} \\
+        &= \frac{1}{2^{m+1}} + \frac{1}{2^{m+2}} + \dots + \frac{1}{2^n} \\
+        &= \frac{1}{2^{m+1}} (1 + \frac{1}{2} + \dots + \frac{1}{2^{n-m-1}}) \\
+        &\le \frac{1}{2^{m+1}} (1 + 1 + 1 + \dots) = \frac{n-m}{2^{m+1}}
+    \end{align*}
+\end{example}
+
+% recop 30112026 pages 13-13
+
+%
+
+\begin{application}
+    Soit $S_n = \sum_{k=1}^n \frac{\sin(k)}{k^2+k}$. Montrons que $(S_n)_{n \in \N}$ est convergente.
+
+    Comme $\R$ est complet, il suffit de montrer que $\sum_{k=1}^n \frac{\abs{\sin(k)}}{k^2+k}=S'n$ est convergente. On a :
+
+    $$S'_{n+1} - S'_n = \frac{\abs{\sin(n+1)}}{(n+1)^2+(n+1)}$$
+
+    On a bien $S'_n$ est croissante et bornée par $\sum_{k=1}^{+\infty} \frac{1}{k^2+k} = \sum_{k=1}^{+\infty} \left(\frac{1}{k} - \frac{1}{k+1}\right) = 1$. Donc $S'_n$ converge, donc $S_n$ converge.
+\end{application}
+
+\begin{example}[Exemple d'espace complet]
+    Dans $E = \mathcal M_n(\R)$, on pose $||x|| = \sqrt{\Tr(\,^tx x)}$. Montrons que $(E, ||~||)$ est un espace de Hilbert.
+
+    On pose $\langle x,y \rangle = \Tr(\,^txy) = \sum_{j=1}^n (\,^txy)_{jj}=\sum_{j=1}^{n}\sum_{i=1}^{n} x_{ij} y_{ji}$
+\end{example}
+
+% recop page 16-21
+
+\begin{remark}
+    Dans la preuve précédente, % pas écrite pour l'instant
+    on peut remplacer l'intervalle $[0,1]$ par n'importe quel ensemble non-vide $D$. L'ensemble d'arrivée doit être complet (dans la preuve, $\R$ est complet).
+\end{remark}
+
+% recop DERNIER truc page 21
+
+\begin{consequence}
+    Plus généralement, si $(F, |~|_F)$ est un espace vectoriel normé complet et $D$ un ensemble non-vide, alors $\mathcal B(D,F)$ l'ensemble des fonctions bornées de $D$ dans $F$ est un espace vectoriel normé complet pour la norme infinie :
+    $$||f||_\infty = \sup_{x \in D} |f(x)|_F$$
+\end{consequence}
+
+\begin{example}
+    On pose $\ell^\infty(\R) = \{(x_n)_{n \in \N} \in \R^\N, (x_n)_{n \in \N} \text{ bornée}\}$ et $||(x_n)_{n \in \N}||_\infty = \sup_{n \in \N} |x_n|$.
+
+    On remarque que $\ell²^\infty(\R) = \mathcal B(\N, \R)$, donc $\ell^\infty(\R)$ est un espace vectoriel normé complet pour la norme infinie.
+\end{example}
+
+\subsection{Parties fermées et complètes}
+
+\begin{definition}
+    Soit $A$ une partie d'un espace vectoriel normé $E$. $A$ est dite fermée si pour toute suite $(a_n)_{n \in \N}$ de $A$ convergente vers un certain $l \in E$, on a $l \in A$.
+\end{definition}
+
+% recop page 23
+
+\begin{remark}
+    L'ensemble vide $\emptyset$ est fermé. En effet, il n'existe pas de suite $(a_n)_{n \in \N}$ de $\emptyset$, donc la condition de fermeture est vérifiée.
+\end{remark}
+
+% recop last half thing page 24
+
+\begin{definition}[Partie complète]
+    Soit $A \subset E$, $A$ est dite partie complète si toute suite de Cauchy $(a_n)_{n \in \N}$ de $A$ converge vers un certain $l \in A$.
+\end{definition}
+
+\begin{example}
+    Soit $A = [0,1] \subset \R$. Alors $A$ est une partie complète de $\R$. En effet, soit $(x_n)_{n \in \N} \in [0,1]^\N$ une suite de Cauchy dans $[0,1]$. Comme $\R$ est complet, $(x_n)_{n \in \N}$ converge vers un certain $l \in \R$. Or, $0 \le x_n \le 1$ pour tout $n \in \N$, donc $0 \le l \le 1$. Donc $l \in [0,1]$. Donc $[0,1]$ est une partie complète de $\R$.
+\end{example}
+
+\begin{proposition}
+    Toute partie complète d'un espace vectoriel normé est fermée.
+\end{proposition}
+
+\begin{proof}
+    Soit $E$ un espace vectoriel normé et $A \subset E$ une partie complète. Soit $(a_n)_{n \in \N}$ une suite de $A$ convergente vers un certain $l \in E$. Alors $(a_n)_{n \in \N}$ est une suite de Cauchy dans $A$. Comme $A$ est complète, $(a_n)_{n \in \N}$ converge vers un certain $l' \in A$. Or, la limite d'une suite est unique, donc $l = l' \in A$. Donc $A$ est fermée.
+\end{proof}
+
+\begin{proposition}
+    Si $E$ est complet et $A \subset E$ alors $A$ est complète si et seulement si $A$ est fermée.
+\end{proposition}
+
+\begin{proof}
+    On décompose selon les deux implications :
+    \begin{itemize}
+        \item $\implies$ : Si $A$ est complète, alors $A$ est fermée par la proposition précédente.
+        \item $\impliedby$ : Si $A$ est fermée et $E$ est complet, alors toute suite de Cauchy $(a_n)_{n \in \N}$ de $A$ converge vers un certain $l \in E$. Comme $A$ est fermée, on a $l \in A$. Donc $A$ est complète.
+    \end{itemize}
+\end{proof}
+
+\section{Théorème du point fixe}
+
+\begin{theorem}[Théorème du point fixe de Banach]
+    Soit $D$ une partie complète d'un espace normé $E$. Soit $f : D \to D$ une application contractante, c'est-à-dire $k$-lipschitzienne avec $k \in [0,1[$, donc :
+    $$\forall x,y \in D, ||f(x) - f(y)|| \le k ||x - y||$$
+    Alors $f$ admet un unique point fixe $l \in D$, c'est-à-dire $f(l) = l$.
+    $$\exists! l \in D, f(l) = l$$
+\end{theorem}
+
+De plus, on obtient la valeur de ce point fixe $l$ par la suite de Cauchy $(u_n)_{n \in \N}$ définie par $u_0 \in D$ et $u_{n+1} = f(u_n)$ pour tout $n \in \N$. On a donc :
+$$u_n \longrightarrow_{n \to +\infty} l$$
+
+On peut aussi obtenir une estimation de la valeur de ce point fixe en utilisant :
+$$\forall n \in \N, ||x_n - l|| \le \frac{k^n}{1-k} || x_1 - x_0||$$
 
 \end{document}
