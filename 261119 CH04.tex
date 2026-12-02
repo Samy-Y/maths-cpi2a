@@ -230,7 +230,7 @@ Dans tout ce chapitre, $\Kset$ désigne le corps $\R$ ou $\C$, et $E$ désigne u
 
 \begin{exercise}
     \begin{enumerate}
-        \item On définit la norme $N_1$ sur $\R[X]$ par $N_1(P) = \int_0^1 P(t)\, dt$. Montrer que $X^n \to 0$ quand $n \to +\infty$ pour la norme $N_1$.
+        \item On définit la norme $N_1$ sur $\R[X]$ par $N_1(P) = \int_0^1 \abs{P(t)}\, dt$. Montrer que $X^n \to 0$ quand $n \to +\infty$ pour la norme $N_1$.
         \item On définit la norme $N$ par $N(P) = |P(1)| + \max_{t \in [0,1]} |P'(t)|$.
         \begin{enumerate}
             \item Montrer que $N$ est une norme sur $\R[X]$.
@@ -546,7 +546,7 @@ Dans tout ce chapitre, $\Kset$ désigne le corps $\R$ ou $\C$, et $E$ désigne u
 \end{proof}
 
 \begin{remark}
-    La réciproque n'est pas toujours vraie. Par exemple, dans $(\R[X], ||~||_\infty)$, la suite $(\frac{X^n}{2^n})_{n \in \N}$ est une suite de Cauchy mais ne converge pas.
+    La réciproque n'est pas toujours vraie. Par exemple, dans $(\R[X], ||~||_\infty)$, la suite $(\sum_{k=0}^n \frac{X^k}{2^k})_{n \in \N}$ est une suite de Cauchy mais ne converge pas.
 \end{remark}
 
 \begin{example}
