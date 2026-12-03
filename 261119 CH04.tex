@@ -529,6 +529,8 @@ Dans tout ce chapitre, $\Kset$ désigne le corps $\R$ ou $\C$, et $E$ désigne u
 
 \chapter{Suites de Cauchy}
 
+\section{Notions de bases et complétude}
+
 \begin{definition}[Suite de Cauchy]
     Soit $(E,||~||)$ un espace vectoriel normé. Une suite $(u_n)_{n \in \N}$ de $E$ est dite suite de Cauchy si :
     $$\forall \varepsilon > 0, \exists N \in \N, \forall n,m \ge N, ||u_n - u_m|| < \varepsilon$$
@@ -634,7 +636,7 @@ Nous allons montrer que tout espace de dimension finie est un espace de Banach.
     On remarque que $\ell²^\infty(\R) = \mathcal B(\N, \R)$, donc $\ell^\infty(\R)$ est un espace vectoriel normé complet pour la norme infinie.
 \end{example}
 
-\subsection{Parties fermées et complètes}
+\section{Parties fermées et complètes}
 
 \begin{definition}
     Soit $A$ une partie d'un espace vectoriel normé $E$. $A$ est dite fermée si pour toute suite $(a_n)_{n \in \N}$ de $A$ convergente vers un certain $l \in E$, on a $l \in A$.
@@ -690,5 +692,386 @@ $$u_n \longrightarrow_{n \to +\infty} l$$
 
 On peut aussi obtenir une estimation de la valeur de ce point fixe en utilisant :
 $$\forall n \in \N, ||x_n - l|| \le \frac{k^n}{1-k} || x_1 - x_0||$$
+
+% recop 261202
+
+\chapter{Boules et sphères}
+
+% recop again
+
+\section{Partie convexe}
+
+\begin{definition}[Partie convexe]
+    Soit $A \subset E$, $A$ est dit convexe si et seulement si
+    $$\forall x,y \in A, \forall t \in [0,1], tx + (1-t)y \in A$$
+\end{definition}
+
+On peut aussi dire que $A$ est convexe si et seulement si $\forall x,y \in A$ le segment $[x,y] \subset A$.
+
+\begin{figure}[htbp]
+    \centering
+    \begin{tikzpicture}[scale=1.1, >=stealth]
+
+        % --- PARTIE GAUCHE : ENSEMBLE CONVEXE ---
+        % Forme convexe (ellipse inclinée)
+        \filldraw[fill=blue!10, draw=blue!70!black, thick] 
+            (0,0) ellipse [x radius=2cm, y radius=1.2cm, rotate=15];
+        
+        % Points A et B à l'intérieur
+        \coordinate (A) at (-0.9, -0.3);
+        \coordinate (B) at (0.8, 0.4);
+        
+        % Segment [AB] entièrement inclus
+        \draw[thick, red!80!black] (A) -- (B);
+        
+        % Dessin des points et étiquettes
+        \filldraw[black] (A) circle (1.5pt) node[below] {$x$};
+        \filldraw[black] (B) circle (1.5pt) node[above] {$y$};
+        
+        % Titre et nom de l'ensemble
+        \node[blue!70!black] at (1.5, 1.3) {$C$};
+        \node at (0, -2) {\textbf{Partie convexe}};
+        \node[font=\small] at (0, -2.5) {$[x, y] \subset C$};
+
+
+        % --- PARTIE DROITE : ENSEMBLE NON CONVEXE ---
+        \begin{scope}[xshift=5.5cm]
+            % Forme non convexe (haricot / croissant)
+            \filldraw[fill=orange!15, draw=orange!80!black, thick] 
+                (-1.5, -1) .. controls (-2, 1.5) and (2, 1.5) .. (1.5, -1)
+                .. controls (1, -1.5) and (0.5, 0.2) .. (0, 0.2)
+                .. controls (-0.5, 0.2) and (-1, -1.5) .. cycle;
+            
+            % Points x et y dans les deux "lobes"
+            \coordinate (X) at (-1.1, -0.6);
+            \coordinate (Y) at (1.1, -0.6);
+            
+            % Segment [xy] qui sort de l'ensemble
+            \draw[thick, red!80!black] (X) -- (Y);
+            
+            % Dessin des points et étiquettes
+            \filldraw[black] (X) circle (1.5pt) node[left] {$x$};
+            \filldraw[black] (Y) circle (1.5pt) node[right] {$y$};
+            
+            % Titre et nom de l'ensemble
+            \node[orange!80!black] at (1.4, 0.9) {$A$};
+            \node at (0, -2) {\textbf{Partie non convexe}};
+            \node[font=\small] at (0, -2.5) {$[x, y] \not\subset A$};
+        \end{scope}
+
+    \end{tikzpicture}
+\end{figure}
+
+\begin{example}
+    \begin{enumerate}
+        \item Tout sous-espace vectoriel $A$ de $E$ est convexe.
+        \item Toute boule (ouverte ou fermée) de $E$ est convexe. En effet, $x,y \in B(a,r)$ implique $tx + (1-t)y \in B(a,r)$ pour tout $t \in [0,1]$.
+        \begin{align*}
+            \left\|tx+(1-t)y - a\right\| &= \left\|tx+(1-t)y -ta -(1-t)a\right\| \\
+            &= \left\|(1-t)(y - a) + t(x - a)\right\| \\
+            &\leq (1-t)\|y - a\| + t\|x - a\| \\
+            &< (1-t)r + tr = r
+        \end{align*}
+        (On fait attention à l'inégalité; si elle est stricte, alors c'est une boule ouverte, sinon c'est une boule fermée)
+    \end{enumerate}
+\end{example}
+
+\begin{remark}
+    Si $A$ est convexe et $\alpha,\beta \ge 0$, alors $\alpha A + \beta A = (\alpha + \beta) A$.
+\end{remark}
+
+\begin{proof}
+    On démontre selon les deux sens de l'inclusion.
+    \begin{itemize}
+        \item Pour montrer $\supset$, on pose $a \in A$, donc $(\alpha+\beta)a = \alpha a + \beta a \in \alpha A + \beta A$. Donc $(\alpha + \beta) a \in (\alpha + \beta) A$.
+        \item Pour montrer $\subset$, on pose $x \in \alpha A + \beta B$. Donc $\exists a_1, a_2 \in A$ tels que : $x = \alpha a_1 + \beta a_2$.
+        \begin{align*}
+            x &= (\alpha + \beta) \left( \frac{\alpha}{\alpha + \beta} a_1 + \frac{\beta}{\alpha + \beta} a_2 \right)
+            &= (\alpha + \beta) (ta_1 + (1-t)a_2)
+        \end{align*}
+    \end{itemize}
+    % recop 261203
+\end{proof}
+\todo
+
+\begin{exercise}
+    \begin{enumerate}
+        \item Montrer que $B(a,r) = a+r B(0,1)$.
+        \item Montrer que $B(a_1, r_1) + B(a_2, r_2) = B(a_1+a_2, r_1+r_2)$.
+    \end{enumerate}
+\end{exercise}
+
+\begin{figure}[htbp]
+    \begin{tikzpicture}[scale=1.1, >=stealth]
+
+    % --- REPÈRE LÉGER EN ARRIÈRE-PLAN ---
+    \draw[->, gray!60] (-1.5,0) -- (6.5,0) node[right, font=\small] {$x$};
+    \draw[->, gray!60] (0,-1.5) -- (0,4.2) node[above, font=\small] {$y$};
+
+    % --- 1. BOULE UNITÉ B(0,1) ---
+    \coordinate (O) at (0,0);
+    \filldraw[fill=gray!15, draw=gray!80!black, thick, dashed] (O) circle (0.8);
+    \draw[->, gray!80!black] (O) -- (135:0.8) node[midway, below left, font=\scriptsize] {$1$};
+    \node[gray!80!black, font=\small] at (-0.9, 0.9) {$B(0,1)$};
+
+    % --- 2. HOMOTHÉTIE : r B(0,1) ---
+    \def\r{1.6}
+    \filldraw[fill=blue!10, draw=blue!70!black, thick, dashed] (O) circle (\r);
+    % Rayons d'homothétie
+    \draw[->, blue!70!black] (O) -- (45:\r) node[midway, above left, font=\scriptsize] {$r$};
+    \draw[->, blue!50, dotted, thick] (135:0.8) -- (135:\r);
+    \draw[->, blue!50, dotted, thick] (-45:0.8) -- (-45:\r);
+    \node[blue!70!black, font=\small] at (-1.5, 1.8) {$r B(0,1)$};
+
+    % --- 3. TRANSLATION : a + r B(0,1) = B(a,r) ---
+    \coordinate (A) at (4.2, 2.2);
+    \filldraw[fill=orange!15, draw=orange!80!black, thick, dashed] (A) circle (\r);
+    \draw[->, orange!80!black] (A) -- ++(45:\r) node[midway, above left, font=\scriptsize] {$r$};
+    \node[orange!80!black, font=\small] at (4.2, 4.1) {$a + r B(0,1) = B(a,r)$};
+
+    % --- VECTEUR DE TRANSLATION +a ---
+    \draw[->, red!80!black, very thick] (O) -- (A) node[midway, below right, font=\small] {Translation $+\vec{a}$};
+
+    % --- POINTS ---
+    \filldraw[black] (O) circle (1.5pt) node[below left] {$0$};
+    \filldraw[black] (A) circle (1.5pt) node[below right] {$a$};
+
+    % --- LÉGENDE DES ÉTAPES ---
+    \node[blue!70!black, font=\footnotesize, align=center] at (0, -2.1) {\textbf{Étape 1 :} Homothétie\\de rapport $r$};
+    \node[red!80!black, font=\footnotesize, align=center] at (4.2, -2.1) {\textbf{Étape 2 :} Translation\\de vecteur $\vec{a}$};
+
+\end{tikzpicture}
+
+\end{figure}
+
+% \begin{figure}[htbp]
+%     \begin{tikzpicture}[scale=1.0, >=stealth]
+
+%     % --- REPÈRE ---
+%     \draw[->, gray!60] (-1,0) -- (7.5,0);
+%     \draw[->, gray!60] (0,-1) -- (0,5.2);
+%     \coordinate (O) at (0,0);
+
+%     % --- BOULES INITIALES ---
+%     \coordinate (A1) at (1.5, 3.2);
+%     \coordinate (A2) at (3.8, 0.9);
+%     \def\rOne{1.1}
+%     \def\rTwo{0.7}
+
+%     % Boule 1 : B(a1, r1)
+%     \filldraw[fill=blue!12, draw=blue!70!black, thick, dashed] (A1) circle (\rOne);
+%     \draw[->, blue!70!black] (A1) -- ++(135:\rOne) node[midway, below left, font=\scriptsize] {$r_1$};
+%     \node[blue!70!black, font=\small] at (0.6, 4.5) {$B(a_1, r_1)$};
+
+%     % Boule 2 : B(a2, r2)
+%     \filldraw[fill=teal!12, draw=teal!70!black, thick, dashed] (A2) circle (\rTwo);
+%     \draw[->, teal!70!black] (A2) -- ++(-45:\rTwo) node[midway, above right, font=\scriptsize] {$r_2$};
+%     \node[teal!70!black, font=\small] at (4.6, 0.2) {$B(a_2, r_2)$};
+
+%     % --- BOULE SOMME : B(a1 + a2, r1 + r2) ---
+%     \coordinate (Sum) at (5.3, 4.1); % (1.5+3.8, 3.2+0.9)
+%     \pgfmathsetmacro{\rSum}{\rOne + \rTwo}
+    
+%     \filldraw[fill=orange!15, draw=orange!80!black, thick, dashed] (Sum) circle (\rSum);
+%     \draw[->, orange!80!black] (Sum) -- ++(35:\rSum) node[midway, above left, font=\scriptsize] {$r_1+r_2$};
+%     \node[orange!80!black, font=\small] at (5.3, 6.2) {$B(a_1+a_2, r_1+r_2)$};
+
+%     % --- VISUALISATION DE LA TRANSLATION PAR UN POINT x2 DE B(a2, r2) ---
+%     % On prend x2 = a2 + (0.5, 0.3) dans B(a2, r2)
+%     \coordinate (X2) at (4.3, 1.2);
+%     % Centre translaté : a1 + x2 = (1.5+4.3, 3.2+1.2) = (5.8, 4.4)
+%     \coordinate (TransCenter) at (5.8, 4.4);
+
+%     % Boule B(a1, r1) translatée de x2
+%     \draw[blue!60, thick, dotted] (TransCenter) circle (\rOne);
+%     \node[blue!80!black, font=\scriptsize] at (6.3, 3.1) {$B(a_1, r_1) + x_2$};
+
+%     % Vecteur de translation x2 depuis a1
+%     \draw[->, red!80!black, thick] (O) -- (X2) node[midway, above, font=\scriptsize] {$x_2$};
+%     \draw[->, red!80!black, thick, dashed] (A1) -- (TransCenter) node[midway, above, font=\scriptsize] {$+x_2$};
+
+%     % Parallélogramme des centres (en gris très léger)
+%     \draw[gray!50, dashed] (O) -- (A1) -- (Sum) -- (A2) -- cycle;
+
+%     % --- POINTS ---
+%     \filldraw[black] (O) circle (1.5pt) node[below left] {$0$};
+%     \filldraw[black] (A1) circle (1.5pt) node[left] {$a_1$};
+%     \filldraw[black] (A2) circle (1.5pt) node[below] {$a_2$};
+%     \filldraw[black] (Sum) circle (1.5pt) node[below left] {$a_1+a_2$};
+%     \filldraw[red!80!black] (X2) circle (1.4pt) node[right, font=\scriptsize] {$x_2$};
+%     \filldraw[red!80!black] (TransCenter) circle (1.4pt);
+
+% \end{tikzpicture}
+
+
+% \end{figure}
+
+\begin{correction}
+    \begin{enumerate}
+        \item Pour la première question :
+        \begin{align*}
+        x \in B(a,r) &\iff \left\|x-a\right\| < r \\
+        &\iff \left\|\frac{x-a}r\right\|<1 \\
+        &\iff \frac{x-a}r \in B(0,1) \\
+        &\iff \exists b \in B(0,1) \tq \frac{x-a}r = b \\
+        &\iff \exists b \in B(0,1) \tq x = a + rb \\
+        &\iff x \in a + r B(0,1)
+        \end{align*}
+        On en déduit que $B(a,r) = a + r B(0,1)$.
+        \item Pour la deuxième question :
+        \begin{align*}
+            B(a_1, r_1) + B(a_2, r_2) &= a_1 + r_1 B(0,1) + a_2 + r_2 B(0,1) \\
+            &= (a_1 + a_2) + (r_1 + r_2) B(0,1) \scq B(0,1) \text{ est convexe !} \\
+            &= B(a_1 + a_2, r_1 + r_2) \text{ en utilisant la question 1}
+        \end{align*}
+        On en déduit que $B(a_1, r_1) + B(a_2, r_2) = B(a_1 + a_2, r_1 + r_2)$.
+    \end{enumerate}
+\end{correction}
+
+\begin{exercise}
+    Montrer que $B(a_1,r_1) \cap B(a_2,r_2) \ne \emptyset$ si et seulement si $d(a_1,a_2) < r_1 + r_2$.
+\end{exercise}
+
+\begin{figure}[htbp]
+    \centering
+    \begin{tikzpicture}[scale=1.1, >=stealth]
+        % --- PARAMÈTRES GÉOMÉTRIQUES ---
+        % a1 en (0,0), r1 = 2.2
+        % a2 en (3.2,0), r2 = 1.6
+        % d(a1, a2) = 3.2 < 2.2 + 1.6 = 3.8
+        \coordinate (A1) at (0,0);
+        \coordinate (A2) at (3.2,0);
+        \def\rOne{2.2}
+        \def\rTwo{1.6}
+
+        % --- BOULES OUVERTES (Cercles en pointillés) ---
+        \fill[blue!10, opacity=0.6] (A1) circle (\rOne);
+        \fill[orange!15, opacity=0.6] (A2) circle (\rTwo);
+        
+        \draw[blue!70!black, thick, dashed] (A1) circle (\rOne);
+        \draw[orange!80!black, thick, dashed] (A2) circle (\rTwo);
+
+        % --- SEGMENT [a1, a2] ET POINT D'INTERSECTION x ---
+        \draw[black, thick] (A1) -- (A2);
+        
+        % Point x choisi dans B(a1, r1) \cap B(a2, r2) sur le segment [a1, a2]
+        % Ici entre 3.2 - 1.6 = 1.6 et 2.2 -> on prend x = 1.9
+        \coordinate (X) at (1.9, 0);
+
+        % --- RAYONS POUR VISUALISER r1 et r2 ---
+        \draw[blue!70!black, ->] (A1) -- (140:\rOne) node[midway, above right, font=\small] {$r_1$};
+        \draw[orange!80!black, ->] (A2) -- ++(40:\rTwo) node[midway, above left, font=\small] {$r_2$};
+
+        % --- POINTS ET ÉTIQUETTES ---
+        \filldraw[black] (A1) circle (1.5pt) node[below left] {$a_1$};
+        \filldraw[black] (A2) circle (1.5pt) node[below right] {$a_2$};
+        \filldraw[red!80!black] (X) circle (1.8pt) node[below=3pt, red!80!black] {$x$};
+
+        % --- NOMS DES BOULES ---
+        \node[blue!70!black] at (-1.3, 2.1) {$B(a_1, r_1)$};
+        \node[orange!80!black] at (4.3, 1.6) {$B(a_2, r_2)$};
+
+        % --- LÉGENDE EXPLICATIVE EN BAS ---
+        \node[font=\small] at (1.6, -2.6) {$d(a_1, a_2) = d(a_1, x) + d(x, a_2) < r_1 + r_2$};
+
+    \end{tikzpicture}
+\end{figure}    
+
+\begin{correction}
+    Soit $x = ta_1 + (1-t)a_2$ avec $t \in [0,1]$. Cherchons $t$ pour que $x \in B(a_1, r_1) \cap B(a_2, r_2)$.
+\end{correction}
+
+% il m'a pas laissé écrire le mec ptn
+% recop 261203 page 4-5-6
+
+\section{Voisinages d'un point}
+
+\begin{definition}
+    Soit $a \in E$ et $V$ une partie non vide de $E$. On dit que $V$ est un voisinage de $a$ s'il existe $\varepsilon > 0$ tel que $B(a,\varepsilon) \subset V$.
+
+    On note $\mathcal V(a)$ l'ensemble des voisinages de $a$.
+    $$V \in \mathcal V(a) \iff \exists \varepsilon > 0, B(a, \varepsilon) \subset V$$
+\end{definition}
+
+\begin{example}
+    Soit $a \in E$.
+    \begin{enumerate}
+        \item $E \in \mathcal V(a)$ car $B(a, 1) \subset E$ ($\varepsilon = 1$).
+        \item $\forall r > 0, B_f(a, r) \in \mathcal V(a)$ car la boule ouverte $B(a, r) \subset B_f(a, r)$.
+    \end{enumerate}
+\end{example}
+
+\begin{property}
+    \begin{enumerate}
+        \item Si $V_1 \in \mathcal V(a)$ et $V_1 \subset V_2$ alors $V_2 \in \mathcal V(a)$.
+        \item Si $V_i \in \mathcal V(a)$ pour $i \in I$ alors $\bigcup_{i \in I} V_i \in \mathcal V(a)$. Si de plus, $I$ est fini, alors $\bigcap_{i \in I} V_i \in \mathcal V(a)$.
+    \end{enumerate}
+\end{property}
+
+\begin{proof}
+    
+\end{proof}
+\todo
+
+% recop p8 261203
+
+\begin{remark}
+    $B(a,\varepsilon)$ est infini pour tout $\varepsilon > 0$.
+\end{remark}
+
+\begin{proof}
+    
+\end{proof}
+\todo
+% recop p9
+
+\begin{consequence}
+    Si $A$ est une partie finie de $E$, alors $A$ n'est pas un voisinage de $a$.
+\end{consequence}
+
+\begin{remark}
+    $\forall x \in E, \forall V \in \mathcal V(x), x \in V$.
+\end{remark}
+
+\begin{proof}
+    En effet, si $V \in \mathcal V(x)$, alors $\exists \varepsilon > 0$ tel que $B(x, \varepsilon) \subset V$. Or, $x \in B(x, \varepsilon)$ donc $x \in V$.
+\end{proof}
+
+\begin{remark}
+    Si la dimension de $E$ est supérieure à 2, alors $S(a, \varepsilon)$ est infini pour tout $\varepsilon > 0$. En dimension 1, $S(a, \varepsilon)$ est constitué de deux points, donc ce n'est pas un voisinage de $a$.
+\end{remark}
+
+\begin{proof}
+    Si $\dim E \ge 2$, il existe $(e_1,e_2)$ une famille libre de $E$. 
+    On définit la suite suivante :
+    $$x_n = e_1 + ne_2$$
+    Ces éléments sont tous deux à deux distincts. On a aussi $x_n \ne 0$ pour tout $n \in \N$ car $(e_1,e_2)$ est libre.
+
+    On pose $y_n = a + r\frac{x_n}{\|x_n\|} \in S(a,r)$ pour tout $n \in \N$.
+
+    Si $y_n = y_m$ pour certains $n,m \in \N$, alors on a :
+    $$\frac{e_1+ne_2}{\|x_n\|} = \frac{e_1+me_2}{\|x_m\|}$$
+    Donc $\frac{1}{\|x_n\|} = \frac{1}{\|x_m\|}$ et $\frac{n}{\|x_n\|} = \frac{m}{\|x_m\|}$, donc $n=m$. Donc les $y_n$ sont tous distincts. Donc $S(a,r)$ est infini.
+\end{proof}
+
+\begin{remark}
+    Une sphère n'est pas convexe.
+\end{remark}
+
+\begin{proof}
+    Soit $e \in E$ un vecteur unitaire $\left\|e\right\| = 1$. Ce vecteur existe car $E \ne \{0\}$. On va construire deux vecteurs diamétralement opposés sur la sphère $S(a,r)$.
+    
+    Le premier est $x = a + re$ et le second $y = a - re$. On a bien $x,y \in S(a,r)$ car $\|x-a\| = \|re\| = r$ et $\|y-a\| = \|-re\| = r$.
+    
+    Par contre, le milieu de $x$ et $y$ est $\frac{x+y}{2} = a$. Or, $a \notin S(a,r)$ car $\|a-a\| = 0 \ne r$. Donc le segment $[x,y]$ n'est pas inclus dans $S(a,r)$. Donc $S(a,r)$ n'est pas convexe.
+\end{proof}
+
+\begin{exercise}
+    Soit $x \in B(a,r)$ avec $r> 0$. Montrer que $B(a,r) \subset V(x)$.
+\end{exercise}
+
+\begin{correction}
+    
+\end{correction}
 
 \end{document}
