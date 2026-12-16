@@ -802,6 +802,7 @@ On peut aussi dire que $A$ est convexe si et seulement si $\forall x,y \in A$ le
 \end{exercise}
 
 \begin{figure}[htbp]
+    \centering
     \begin{tikzpicture}[scale=1.1, >=stealth]
 
     % --- REPÈRE LÉGER EN ARRIÈRE-PLAN ---
@@ -984,7 +985,7 @@ On peut aussi dire que $A$ est convexe si et seulement si $\forall x,y \in A$ le
 % il m'a pas laissé écrire le mec ptn
 % recop 261203 page 4-5-6
 
-\section{Voisinages d'un point}
+\section{Voisinages}
 
 \begin{definition}
     Soit $a \in E$ et $V$ une partie non vide de $E$. On dit que $V$ est un voisinage de $a$ s'il existe $\varepsilon > 0$ tel que $B(a,\varepsilon) \subset V$.
@@ -1073,5 +1074,310 @@ On peut aussi dire que $A$ est convexe si et seulement si $\forall x,y \in A$ le
 \begin{correction}
     
 \end{correction}
+
+\section{Adhérence}
+
+\section{Intérieur}
+
+\section{Frontière}
+
+\chapter{Limite d'une application entre espaces normés}
+
+6 hours worth of stuff to note down
+
+\section{Notions de base}
+
+\section{Caractérisation séquentielle}
+
+% 161226
+
+\begin{proposition}
+    Soit $\varphi : D \subset E \to \Kset$. Soit $f : D \subset E \to F$ et $a \in \overline D$.
+
+    On suppose que $\lim_{x \to a} f(x) = L$ existe et de même pour $\lim_{x\to a} \varphi(x) = \lambda$.
+
+    $$\lim_{x\to a} \varphi(x) f(x) = \lambda L$$
+\end{proposition}
+
+\begin{proof}
+    On va commencer par établir un lemme intermédiaire en se basant sur les suites avant de passer à la démonstration principale.
+
+    On aura besoin de la propriété suivante (qui est un résultat analogue dans les suites) :
+
+    $$(x_n)_n \in E^\N, (\lambda_n)_n \in \Kset^\N$$
+    $$\avec x_n \to L et \lambda_n \to \lambda$$
+    $$\implies \lambda_n x_n \to \lambda L$$
+
+    Pour la démontrer, on développe :
+    \begin{align*}
+        \lambda_n x_n - \lambda L &= \lambda_n (x_n - L + L) - \lambda L \\
+        &= \lambda_n (x_n - L) + (\lambda_n - \lambda) L
+    \end{align*}
+    Par passage à la norme, on obtient :
+    $$\left\|\lambda_n x_n - \lambda L\right\| \le |\lambda_n| \left\|x_n - L\right\| + |\lambda_n - \lambda| \left\|L\right\|$$
+    Puisque $x_n \to L$ et $\lambda_n \to \lambda$, on a :
+    $$\left\|x_n - L\right\| \to 0$$
+    On en déduit que la suite $\lambda_n x_n \to \lambda L$.
+
+    Ensuite, on applique cette propriété dans le cadre de la démonstration principale via la caractérisation séquentielle de la limite.
+
+    Soit $(x_n)_n \in D^\N$ une suite telle que $x_n \to a$. Alors, par hypothèse, on a :
+    $$\lim_a \varphi = \lambda \implies \varphi(x_n) \to \lambda$$
+    $$\lim_a f = L \implies f(x_n) \to L$$
+    On peut donc appliquer le lemme précédent :
+    $$\lim_{x \to a} \varphi(x_n) f(x_n) = \lambda L$$
+    Par caractérisation séquentielle de la limite, on en déduit que :
+    $$\lim_{x \to a} \varphi(x) f(x) = \lambda L$$
+\end{proof}
+
+\begin{example}
+    Calculons $\lim_{x \to 0} \frac{\sin(2x)}{x}\cdot\begin{pmatrix}
+    0 & \frac{\ln(1+x)}{2x} \\
+    e^{-x} & 0
+    \end{pmatrix}$.
+    On trouve rapidement :
+    $$\lim_{x \to 0} \frac{\sin(2x)}{x} = 2$$
+    $$\lim_{x \to 0} \begin{pmatrix}
+    0 & \frac{\ln(1+x)}{2x} \\
+    e^{-x} & 0
+    \end{pmatrix} = \begin{pmatrix}
+    0 & \frac{1}{2} \\
+    1 & 0
+    \end{pmatrix}$$
+    Donc, par la proposition précédente, on obtient :
+    $$\lim_{x \to 0} \frac{\sin(2x)}{x}\cdot\begin{pmatrix}
+    0 & \frac{\ln(1+x)}{2x} \\
+    e^{-x} & 0
+    \end{pmatrix} = 2 \cdot \begin{pmatrix}
+    0 & \frac{1}{2} \\
+    1 & 0
+    \end{pmatrix} = \begin{pmatrix}
+    0 & 1 \\
+    2 & 0
+    \end{pmatrix}$$
+\end{example}
+
+\begin{property}
+    Soit $a \in \Kset \setminus \{0\}$. 
+    $$\lim_{z \to a} \frac{1}{z} = \frac{1}{a}$$
+\end{property}
+
+\begin{proof}
+    Pour tout $z \in \Kset^*$, on a :
+    $$\abs{\frac{1}{z} - \frac{1}{a}} = \abs{\frac{a-z}{az}} = \frac{\abs{z-a}}{\abs{a}\abs{z}}$$
+
+    Comme on ne peut pas utiliser directement le fait que $z \to a$, on doit utiliser la définition de la limite.
+    
+    On doit choisir $z$ tel que $\abs{z - a} < \frac{\abs{a}}{2}$. Ainsi, on a $\abs{z} \ge \abs{a} - \abs{z-a} > \frac{\abs{a}}{2}$.
+
+    Alors, on obtient :
+    $$\abs{\frac{1}{z} - \frac{1}{a}} = \frac{\abs{z-a}}{\abs{a}\abs{z}} < \frac{\abs{z-a}}{\abs{a}\cdot\frac{\abs{a}}{2}} = \frac{2\abs{z-a}}{\abs{a}^2}$$
+\end{proof}
+\todo
+
+\begin{consequence}
+    Soient :
+    $$\begin{cases}
+    \varphi : D \subset E \to \Kset^* \\
+    f : D \subset E \to F
+    \end{cases}$$
+
+    telles que :
+    $$\begin{cases}
+        \lim_{x \to a} \varphi(x) = \lambda \ne 0 \\
+        \lim_{x \to a} f(x) = L
+    \end{cases}
+    $$
+
+    alors $\lim_{x \to a} \frac{f(x)}{\varphi(x)} = \frac{L}{\lambda}$.
+\end{consequence}
+
+\begin{proof}
+    
+\end{proof}
+\todo
+
+\chapter{Continuité}
+
+\section{Notions préliminaires}
+
+\begin{definition}[Produit d'un espace normé]
+    Soient $(E_i, N_i)_{1 \le i \le n}$ des espaces normés. On définit le produit cartésien $E = E_1 \times E_2 \times ... \times E_n$ et on munit $E$ de la norme :
+    $$N(x) = \max_{1 \le i \le n} N_i(x_i)$$
+\end{definition}
+
+\begin{proposition}
+    Dans un espace produit, la convergence d'une suite $(x_n)_n$ vers $L$ est équivalente à la convergence de chaque composante $x_{n}(i)$ vers $L_i$ pour tout $i$.
+
+    $$x_n \to L = (L_1, \dots, L_j) \iff \forall i \in \{1, \dots, j\}, x_{n}(i) \to L_i$$
+\end{proposition}
+
+\begin{proof}
+    On décompose la preuve selon le sens direct/indirect.
+
+    \begin{itemize}
+        \item[$\implies$] Dans le sens direct, on suppose que $x_n \to L$. On doit montrer que $\forall i, x_{n}(i) \to L_i$. On a :
+        $$N_i(x_n(i) - L_i) \le N(x_n - L)$$
+        Donc $\forall i \in [\![1,d]\!]$, $x_n(i) \to L_i$ dans $(E_i,N_i)$.
+        \item[$\impliedby$] Dans le sens indirect, on suppose que $\forall i, x_{n}(i) \to L_i$. On doit montrer que $x_n \to L$. On a :
+        $$N(x_n - L) = \max_{1 \le i \le n} N_i(x_n(i) - L_i)$$
+        Donc $x_n \to L$.
+    \end{itemize}
+\end{proof}
+
+\begin{example}
+    $E_1 = \mathcal C ([0,1], \R)$ muni de $\|x\|_1 = \int_0^1 |x(t)| dt$ et $E_2 = \mathcal M_2(\R)$ muni de $\|x\|_2 = \sqrt{\sum_{i,j} |x_{ij}|^2}$. Alors $E = E_1 \times E_2$ muni de la norme $\|(x,y)\| = \max(\|x\|_1, \|y\|_2)$ est un espace normé.
+
+    On pose la suite $(x_n(t))_n = (t^n)_n$. Calculons $\lim_{n \to \infty} (x_n, A_n)$ avec $A_n = \begin{pmatrix}
+        \frac1n & 1 \\
+        1 & \frac1n
+    \end{pmatrix}$.
+\end{example}
+
+\begin{exercise}
+    Montrer que si $A_i$ est un ouvert de $E_i$, alors $A_1 \times \dots \times A_d$ est un ouvert de $E_1 \times \dots \times E_d$.
+\end{exercise}
+
+\begin{correction}
+    Soit $x = (x_1, \dots, x_d) \in A_1 \times \dots \times A_d$.
+    
+    Alors $x_i \in A_i$ pour tout $i$.
+    
+    Comme $A_i$ est ouvert, il existe $\varepsilon_i > 0$ tel que $B(x_i, \varepsilon_i) \subset A_i$. On pose $\varepsilon = \min(\varepsilon_1, \dots, \varepsilon_d)$. Alors $B(x, \varepsilon) = B(x_1, \varepsilon) \times \dots \times B(x_d, \varepsilon) \subset A_1 \times \dots \times A_d$. Donc $A_1 \times \dots \times A_d$ est ouvert.
+\end{correction}
+\todo
+
+% page 9-10
+
+\begin{example}
+    Calculons :
+    $$\lim_{x \to 0} \left(\begin{pmatrix}
+    e^x & 0 \\
+    0 & e^{x}
+    \end{pmatrix}
+    , \begin{pmatrix}
+        \frac{\sin(x)}x & 0 \\
+        0 & \frac{1 - \cos(x)}{x}
+    \end{pmatrix}\right)$$
+
+    On a :
+    $$\begin{cases}
+    \lim_{x \to 0} \begin{pmatrix}
+    e^x & 0 \\
+    0 & e^{x}
+    \end{pmatrix} = I_2 \\
+    \lim_{x \to 0} \begin{pmatrix}
+        \frac{\sin(x)}x & 0 \\
+        0 & \frac{1 - \cos(x)}{x}
+    \end{pmatrix} = \diag(1,\frac12)
+    \end{cases}$$
+
+    D'où :
+    $$\lim_{x \to 0} \left(\begin{pmatrix}
+    e^x & 0 \\
+    0 & e^{x}
+    \end{pmatrix}
+    , \begin{pmatrix}
+        \frac{\sin(x)}x & 0 \\
+        0 & \frac{1 - \cos(x)}{x}
+    \end{pmatrix}\right) = \left(I_2, \diag(1,\frac12)\right)$$
+\end{example}
+
+\section{Continuité d'une application}
+
+\begin{definition}
+    Soit $f : D \subset E \to F$ et $a \in D$. On dit que $f$ est continue en $a$ si :
+    $$\lim_{x \to a} f(x) = f(a)$$
+
+    $f$ est dite continue sur $D$ si elle est continue en tout point de $D$.
+\end{definition}
+
+\begin{example}
+    Tout application lipschitzienne sur $D$ est continue sur $D$.
+    $$\|f(x)-f(a)\| \le k\|x-a\| \implies \lim_{x \to a} f(x) = f(a)$$
+\end{example}
+
+\begin{consequence}
+    Soit $e = (e_1, \dots, e_d)$ une base de $E$. Alors $e_i^* : E \to \Kset$ définie par $e_i^*(x) = x_i$ est continue sur $E$.
+\end{consequence}
+
+\begin{proof}
+    Il suffit de voir $e_i^*$ est lipschitzienne sur la norme infinie (on est en dimension finie, donc toutes les normes sont équivalentes). On a :
+    $$|e_i^*(x) - e_i^*(y)| = |x_i - y_i| \le \|x-y\|_\infty$$
+    D'où $e_i^*$ est lipschitzienne avec constante $k=1$. Donc $e_i^*$ est continue sur $E$.
+\end{proof}
+
+\begin{example}
+    Soit l'application suivante :
+    $$\varphi_{i,j} : \begin{cases} \mathcal M_{n,p}(\R) \to \R \\ x \mapsto x_{i,j} \end{cases}$$
+    Alors $\varphi_{i,j}$ est continue sur $\mathcal M_{n,p}(\R)$, car $\varphi_{i,j} = E^*_{i,j}$ où $E^*_{i,j}$ est la forme linéaire associée à la base canonique de $\mathcal M_{n,p}(\R)$.
+\end{example}
+
+\begin{remark}
+    Les propriétés vues sur les limites nous permettent de déduire que :
+
+    \begin{enumerate}
+        \item 
+    \end{enumerate}
+\end{remark}
+\todo % page 12-13
+
+\begin{definition}[Applications polynomiale]
+    SOit $E$ un espace de dimension finie $n$ et $e$ une de ses bases. L'application $f : E \to \Kset$ est dite polynomiale si elle est de la forme :
+    $$f(x) = \sum_{\alpha \in I}a_\alpha x_1^{\alpha_1} \dots x_n^{\alpha_n}$$
+    avec $I$ une partie finie de $\N^n$ et $a_\alpha \in \Kset$ pour tout $\alpha \in I$.
+\end{definition}
+
+\begin{example}
+    Dans $E = \R^3$ avec $e$ sa base canonique, l'applications :
+    $$f(x) = 6x_1^5x_2+x_1x_2^2x_3 + 7x_2^4x_3^2$$
+    est polynomiale.
+\end{example}
+
+\begin{proposition}[Continuité des applications polynomiales]
+    Toute application polynomiale est continue sur $E$, comme le produit et la combinaison linéaire de fonctions continues sont continues.
+\end{proposition}
+
+\begin{example}[Application polynomiale dans l'espace de matrices]
+    
+    $$f(x) = \sum_{\alpha \in I}a_\alpha \prod_{\substack{1\le i \le n \\1 \le i \le r}} x_{i,j}^{\alpha_{i,j}}$$
+\end{example}
+\todo % page 15
+
+\begin{exercise}
+
+\end{exercise}
+\todo % page 16
+
+\begin{exercise}
+    $$f : \begin{cases}
+    \GL_n(\R) \to \mathcal M_n(\R) \\
+    x \mapsto x^{-1}
+    \end{cases}$$
+    Montrer que $f$ est continue.
+\end{exercise}
+
+\begin{correction}
+    On peut exprimer $f$ comme suit :
+    $$f(x) = \frac{1}{\det(x)} \cdot \Com(x)^T$$
+
+    On remarque que $\varphi : x \mapsto \det(x)$ est polynomiale, donc continue. De plus, elle ne s'annule pas sur $\GL_n(\R)$.
+
+    En ce qui concerne $g:x\mapsto {}^t\Com(x)$...
+    \begin{align*}
+        g_{i,j}(x) &= (\Com(x))_{j,i} \\
+        &= (-1)^{i+j}\det(\Delta_{j,i}(x))
+    \end{align*}
+    (avec $\Delta_{j,i}(x)$ la matrice obtenue en supprimant la $j$-ème ligne et la $i$-ème colonne de $x$).
+    
+    Comme $\det$ est polynomiale, $g_{i,j}$ est polynomiale, donc continue. Ainsi, $g$ est continue.
+
+    Donc toutes les composantes de $f$ sont continues, et $\det(x)$ ne s'annule pas sur $\GL_n(\R)$, donc $f$ est continue sur $\GL_n(\R)$ (car $f = \frac{g}{\varphi}$).
+\end{correction}
+
+\begin{example}
+
+\end{example}
+\todo % recop p18
 
 \end{document}
