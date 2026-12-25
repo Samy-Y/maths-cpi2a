@@ -281,7 +281,7 @@ Dans tout ce chapitre, $\Kset$ désigne le corps $\R$ ou $\C$, et $E$ désigne u
     Ce qui est absurde puisque $n+1 \to +\infty$ quand $n \to +\infty$. Donc $||~||_1 \not\sim ||~||_\infty$.
 \end{remark}
 
-% 25112026
+% 25-11-2026
 
 \begin{proposition}
     Si deux normes $N$ et $N'$ sur un espace vectoriel normé $E$ sont équivalentes, alors les propriétés suivantes sont équivalentes :
@@ -693,7 +693,53 @@ $$u_n \longrightarrow_{n \to +\infty} l$$
 On peut aussi obtenir une estimation de la valeur de ce point fixe en utilisant :
 $$\forall n \in \N, ||x_n - l|| \le \frac{k^n}{1-k} || x_1 - x_0||$$
 
-% recop 261202
+\begin{proof}
+    On démontrera l'existence et l'unicité du point fixe séparément. Ensuite, on montrera l'expression de l'estimation de la valeur du point fixe.
+    
+    \textbf{Existence :} Soit $x_0 \in D$. Comme $f(D) \subset D$, on peut définir une suite $(x_n)_{n \in \N}$ par $\forall n \in \N, x_{n+1} = f(x_n)$.
+    \begin{itemize}
+        \item On a $(x_n)_{n \in \N} \in D^\N$, donc $D$ est une partie complète.
+        \item Montrons que $(x_n)_{n \in \N}$ est une suite de Cauchy. On a :
+        \begin{align*}
+            \forall i \in \N^*, ||x_{i+1} - x_i|| &= ||f(x_i) - f(x_{i-1})|| \\
+            &\le k ||x_i - x_{i-1}|| \\
+        \end{align*}
+        On en déduit par récurrence que :
+        $$\forall n \in \N, ||x_{n+1} - x_n|| \le k^n ||x_1 - x_0||$$
+        Pour $m > n$ quelconque, on a :
+        \begin{align*}
+            ||x_m - x_n|| = ||\sum_{i=n}^{m-1} (x_{i+1} - x_i)|| \\
+            &\le ||x_m - x_{m-1}|| + ||x_{m-1} - x_{m-2}|| + \dots + ||x_{n+1} - x_n|| \\
+            &\le k^{m-1} ||x_1 - x_0|| + k^{m-2} ||x_1 - x_0|| + \dots + k^n ||x_1 - x_0|| \\
+            &= (k^n + k^{n+1} + \dots + k^{m-1}) ||x_1 - x_0|| \\
+            &= k^n \frac{1-k^{m-n}}{1-k} ||x_1 - x_0|| \\
+            &\le \frac{k^n}{1-k} ||x_1 - x_0||
+        \end{align*}
+        Comme $k \in [0,1[$, on a $\frac{k^n}{1-k} ||x_1 - x_0|| \longrightarrow_{n \to +\infty} 0$. Donc $(x_n)_{n \in \N}$ est une suite de Cauchy.
+        \item Comme $D$ est complète, $(x_n)_{n \in \N}$ converge vers un certain $l \in D$.
+        \item Montrons que $l$ est un point fixe de $f$. On a :
+        $$\|x_{n+1} - f(l)\| = \|f(x_n) - f(l)\| \le k \|x_n - l\|$$
+        En passant à la limite quand $n \to +\infty$, on obtient :
+        $$\|l - f(l)\| \le k \cdot 0 = 0$$
+        Par unicité de la limite, on a donc $l = f(l)$.
+    \end{itemize}
+    \textbf{Unicité :} Supposons qu'il existe deux points fixes $l_1, l_2 \in D$ tels que $f(l_1) = l_1$ et $f(l_2) = l_2$. Alors :
+    $$||l_1 - l_2|| = ||f(l_1) - f(l_2)|| \le k ||l_1 - l_2||$$
+    Cela voudrait dire que $k \ge 1$ ou $||l_1 - l_2|| = 0$. Comme $k \in [0,1[$, on a donc $||l_1 - l_2|| = 0$, donc $l_1 = l_2$. Donc le point fixe est unique.
+
+    \textbf{Estimation de la valeur du point fixe :} On a montré que :
+    $$||x_m - x_n|| \le \frac{k^n}{1-k} ||x_1 - x_0||$$
+    En passant à la limite quand $m \to +\infty$, on obtient :
+    $$||l - x_n|| \le \frac{k^n}{1-k} ||x_1 - x_0||$$
+\end{proof}
+
+\begin{exercise}
+    Résoudre dans $\R$ l'équation $2xe^x = 1$ et donner une valeur approchée de la solution à $10^{-3}$ près.
+\end{exercise}
+
+\begin{correction}
+    
+\end{correction}
 
 \chapter{Boules et sphères}
 
